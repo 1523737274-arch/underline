@@ -189,23 +189,25 @@
   }
   .mode-link {
     margin: 0;
-    margin-left: var(--space-2);
-    padding: 3px 8px 2px;
+    padding: 5px 12px 4px;
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
     background: transparent;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.12em;
-    line-height: var(--lh-meta);
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
     cursor: pointer;
     text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
   .mode-link:hover {
-    color: var(--brass-soft);
-    border-color: rgba(201, 169, 106, 0.65);
+    color: var(--paper-bright);
+    border-color: rgba(239, 234, 222, 0.62);
   }
+  .mode-link:active { background: rgba(239, 234, 222, 0.04); }
   .mode-link:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
@@ -268,8 +270,8 @@
   .brand-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3);
+    align-items: center;
+    gap: 10px 14px;
   }
   .brand-btn {
     margin: 0;
@@ -291,11 +293,25 @@
     border-radius: var(--radius);
   }
   .brand-mode {
-    color: var(--muted);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    margin: 0;
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    line-height: var(--lh-meta);
+  }
+  .mode-kicker {
+    color: var(--brass-soft);
     font-family: var(--mono);
     font-size: var(--text-micro);
     letter-spacing: 0.14em;
-    line-height: var(--lh-meta);
+  }
+  .mode-name {
+    color: var(--paper-bright);
+    font-weight: 500;
   }
   .subtitle {
     color: var(--muted);
@@ -303,6 +319,8 @@
     font-size: var(--text-label);
     line-height: var(--lh-meta);
     margin-top: 6px;
+    text-wrap: pretty;
+    max-width: 42rem;
   }
   .meta {
     color: var(--muted);
@@ -867,7 +885,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .start-enter,
-    .btn {
+    .btn,
+    .mode-link {
       transition: none;
     }
   }
@@ -928,10 +947,10 @@
     <div>
       <div class="brand-row">
         <button type="button" class="brand-btn" id="brandHome" title="返回暗线起始页" aria-label="返回暗线起始页">暗线</button>
-        <span class="brand-mode" id="modeLabel">· 本次快照</span>
-        <button type="button" class="mode-link" id="switchMode" hidden>今日热榜</button>
+        <p class="brand-mode" id="modeLabel"><span class="mode-kicker">当前：</span><span class="mode-name">本次快照</span></p>
+        <button type="button" class="mode-link" id="switchMode" hidden>切换到今日热榜</button>
       </div>
-      <div class="subtitle" id="modeSubtitle">发现知乎热榜中的跨板块关联 · AI × 知识与探索</div>
+      <div class="subtitle" id="modeSubtitle">本次快照 · 2026-12-05 16:53:59（北京时间） · 发现知乎热榜中的跨板块关联</div>
     </div>
     <div class="meta" id="meta"></div>
   </div>
@@ -2000,16 +2019,47 @@ const startAnim = (() => {
   return { start, stop };
 })();
 
+function setModeLabel(name) {
+  const label = document.getElementById('modeLabel');
+  if (!label) return;
+  label.replaceChildren();
+  const kicker = document.createElement('span');
+  kicker.className = 'mode-kicker';
+  kicker.textContent = '当前：';
+  const modeName = document.createElement('span');
+  modeName.className = 'mode-name';
+  modeName.textContent = name;
+  label.append(kicker, modeName);
+}
+
+function snapshotWhen() {
+  const g = SNAPSHOT_GRAPH;
+  if (!g || !g.snapshot_at) return '2026-12-05 16:53:59';
+  return `${formatSnapshotDate(g.snapshot_at)} ${formatSnapshotClock(g.snapshot_at)}`;
+}
+
+function syncModeChrome() {
+  const sub = document.getElementById('modeSubtitle');
+  if (currentMode === 'snapshot') {
+    setModeLabel('本次快照');
+    if (sub) sub.textContent = `本次快照 · ${snapshotWhen()}（北京时间） · 发现知乎热榜中的跨板块关联`;
+  } else if (currentMode === 'today') {
+    setModeLabel('今日热榜');
+    if (sub) sub.textContent = '今日热榜，与本次快照分开保存，不会改动本次快照。';
+  }
+  updateModeSwitch();
+}
+
 function updateModeSwitch() {
   const btn = document.getElementById('switchMode');
   if (!btn) return;
   if (currentMode === 'snapshot') {
     btn.hidden = false;
-    btn.textContent = '今日热榜';
+    btn.textContent = '切换到今日热榜';
     btn.onclick = () => enterTodayMode(false);
   } else if (currentMode === 'today') {
     btn.hidden = false;
-    btn.textContent = '本次快照';
+    btn.textContent = '回到本次快照';
     btn.onclick = () => enterSnapshotMode();
   } else {
     btn.hidden = true;
@@ -2063,8 +2113,7 @@ function enterSnapshotMode() {
   startAnim.stop();
   document.getElementById('startScreen').hidden = true;
   document.getElementById('appShell').hidden = false;
-  document.getElementById('modeLabel').textContent = '· 本次快照';
-  document.getElementById('modeSubtitle').textContent = '发现知乎热榜中的跨板块关联 · AI × 知识与探索';
+  syncModeChrome();
   document.getElementById('railLegend').hidden = false;
   renderMeta();
   renderCacheBanner();
@@ -2074,7 +2123,6 @@ function enterSnapshotMode() {
   renderList();
   showGoldenHome();
   ensureObservers();
-  updateModeSwitch();
 }
 
 async function enterTodayMode(skipProbe) {
@@ -2084,11 +2132,8 @@ async function enterTodayMode(skipProbe) {
   startAnim.stop();
   document.getElementById('startScreen').hidden = true;
   document.getElementById('appShell').hidden = false;
-  document.getElementById('modeLabel').textContent = '· 今日热榜';
-  document.getElementById('modeSubtitle').textContent = '获取今天的热榜并分析关联，结果与本次快照分开保存';
-  // Flip the switch before the probe. Otherwise the label and the button both say 今日热榜
-  // for the whole /api/today/status round trip, and a second click starts another probe.
-  updateModeSwitch();
+  // Status and the switch action update together, before the probe.
+  syncModeChrome();
   document.getElementById('summaryBar').hidden = true;
   document.getElementById('summaryBar').innerHTML = '';
   document.getElementById('cacheBanner').hidden = true;
