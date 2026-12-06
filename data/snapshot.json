@@ -1,0 +1,199 @@
+{
+    "snapshot_at":  "2026-12-05T16:53:59+08:00",
+    "source":  "zhihu-cli hot --limit 30",
+    "quota_before":  {
+                         "APIID":  "hot_list",
+                         "TotalUsed":  1,
+                         "TotalQuota":  2,
+                         "RemainingQuota":  1
+                     },
+    "result":  {
+                   "Code":  0,
+                   "Message":  "success",
+                   "Data":  {
+                                "Total":  30,
+                                "Items":  [
+                                              {
+                                                  "Title":  "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
+                                                  "Url":  "https://www.zhihu.com/question/2112152076054688842?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-ea20baed7c3f9c386c4afed81032e7c5.jpg",
+                                                  "Summary":  "厉害了DeepSeek。 一直在引领标准。 省流：开源 AI 领头羊 DeepSeek 首次公开划出“不再开源”的硬门槛，明确未来模型只要在任一高危领域追平或超过全球领先闭源模型，又拿不出充足的安全缓冲证据，就会被扣留，停止开源。 快科技12月4日消息， DeepSeek近日在官网披露《DeepSeek AI系统性风险管理政策摘要》，明确了模型上线和开放权重的条件。 其中一条关系到开源：所有模型一旦进入L2及以上档位，公开权重就必须获得DeepSeek…"
+                                              },
+                                              {
+                                                  "Title":  "怎样看待腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分？",
+                                                  "Url":  "https://www.zhihu.com/question/2112311755045070718?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic1.zhimg.com/v2-b9e501a915963c3e0a9c493d4c687424.jpg",
+                                                  "Summary":  "IT之家 12 月 4 日消息，据新浪科技报道，今日，腾讯在乐问发帖表示，取消此前 Token 额度试点的通知，宣布从 12 月 7 日起取消对外部模型额度比例的限制。此前，腾讯发送通知称，从 2027 年 1 月 1 日开始，所有员工默认使用 Hy4 模型，如果需要使用外部模型，需要额外申请外部模型额度。 IT之家附通知原文： 各位同事，大家好： 上周四我们和大家聊了，Token 额度试点方案，一周以来，同学们在乐问上，在企微里带着自己的真实…"
+                                              },
+                                              {
+                                                  "Title":  "小林制药保健品致数百人死亡、上千人肾损伤，暴露出哪些问题？跨境消费者被排除出赔偿名单，还能成功维权吗？",
+                                                  "Url":  "https://www.zhihu.com/question/2112275417541501345?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic4.zhimg.com/v2-76f6929449add31cef44c72cbb55be4b.jpg",
+                                                  "Summary":  "据新华社、中新网、央广网报道，日本小林制药含红曲成分保健品风波后续研究公布：涉事产品因红曲原料被青霉菌污染，产生软毛青霉酸，造成使用者肾小管损伤，不少人患上范可尼综合征，事件已出现死亡病例。大阪大学团队跟踪受损患者发现，初诊一年半之后，仅约三成人群肾功能基本恢复，多数人的肾脏损伤难以逆转；截至2026年11月29日，相关就医人数已经超过3400人。这起风波最早在2024年3月曝光，涉事企业随后启动大规模产品召回…"
+                                              },
+                                              {
+                                                  "Title":  "如何看待特朗普称「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座」？",
+                                                  "Url":  "https://www.zhihu.com/question/2112199853606434033?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-5ba728820146b1faa85f37ab8a1cc731.jpg",
+                                                  "Summary":  "CCTV国际时讯消息，美国总统特朗普当地时间12月3日签署一项法案，旨在加快能源和基础设施项目的联邦审批流程，并确保新建的人工智能数据中心不会增加消费者的电费账单。这一法案此前已在国会参众两院获得通过。 在签署这项法案前，特朗普在白宫发表讲话，对比中美基建速度称：“中国在过去4年里建成了11座核电站，而美国在40年里才建成了一座。在美国，一座工厂获准建设需要7年，一条新的输电线路获批需要17年，一条公路需要26年…"
+                                              },
+                                              {
+                                                  "Title":  "大批星二代依托父辈行业资源扎堆出道，观众真的会买账吗？",
+                                                  "Url":  "https://www.zhihu.com/question/2109806720298112347?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-f09399b13f113d0f99a072dabcdf31c9.jpg",
+                                                  "Summary":  "长安街知事 11月18日，陆毅的女儿贝儿签约百沐娱乐，宣布以歌手身份出道，12月5日她将在央视鸿蒙星光盛典完成首秀。 小沈阳的女儿去年在韩国出道，陈奕迅的女儿签约华纳，黄磊的女儿走上VOGUE红毯，郭涛的儿子领衔主演青春电影。名单还在拉长：聂远女儿、曹颖儿子、邵兵儿子……内娱像是突然开了闸，批量涌入星二代。 1 子承父业在各行各业并不鲜见，但由星二代口中说出，竟一时争议四起。 演员郭涛的儿子、19岁的“小石头”郭子…"
+                                              },
+                                              {
+                                                  "Title":  "如何评价小米YU7GT 将于 2027 年 1 月 1 日起上调售价至 40.99 万元起？",
+                                                  "Url":  "https://www.zhihu.com/question/2111075898581574010?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic3.zhimg.com/v2-d64bf3afa36415d9ee90fcb1ce41b622.jpg",
+                                                  "Summary":  ""
+                                              },
+                                              {
+                                                  "Title":  "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+                                                  "Url":  "https://www.zhihu.com/question/2112199119024427845?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-99737e2492fd1807b0965ba91e4e30c5.jpg",
+                                                  "Summary":  "2026 年 12 月 3 日，Google 宣布，Chrome 将于 2027 年 3 月 15 日起停止信任使用 ECDSA P-256 密钥的证书颁发机构，受影响的网站将直接出现全屏安全警告。 值得注意的是，P-256 并不是什么早已过时的密码学算法，而是目前 HTTPS、Passkey、硬件安全模块等领域广泛使用的主流算法。 同一天，Mozilla 也确认，至少一种广泛部署的公钥密码系统在传统密码分析方面出现了重大突破，并认为 P-384 和 RSA-4096 暂时没有受到直接威胁。…"
+                                              },
+                                              {
+                                                  "Title":  "《西游记》中，真的是大海里是水，但龙宫内是干的吗？如果是的话，各个人物进龙宫时怎么晾干衣服？",
+                                                  "Url":  "https://www.zhihu.com/question/1924912454988731256?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic4.zhimg.com/v2-68767a238b1f66ce65ba0a6bff83ad13.jpg",
+                                                  "Summary":  "如果有水，人物进出时衣服岂不是湿的了吗？"
+                                              },
+                                              {
+                                                  "Title":  "士兵突击中，甘小宁因为没吃早饭和头天晚上站岗导致没去成老A，为啥不跟成才一样再来一次？",
+                                                  "Url":  "https://www.zhihu.com/question/2095441877596125151?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic1.zhimg.com/v2-d74b51b2bd152196021c12c0a1ca27f4.jpg",
+                                                  "Summary":  ""
+                                              },
+                                              {
+                                                  "Title":  "如何评价 OpenAI 公开最新成果，宣称否定四维光滑庞加莱猜想？",
+                                                  "Url":  "https://www.zhihu.com/question/2112495874643342726?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic4.zhimg.com/v2-e3b07cd8988095967291bb1ea752838b.jpg",
+                                                  "Summary":  "近期，OpenAI 在其数学开源仓库中更新了一项重磅进展，指向了拓扑学中的著名开放问题——四维光滑庞加莱猜想的否定（the negation of the smooth Poincaré conjecture in dimension four）。"
+                                              },
+                                              {
+                                                  "Title":  "闲鱼等二手平台交易数据现身个税APP，平台称报送不等于征税，个人折价卖闲置不缴个税但应申报，如何解读？",
+                                                  "Url":  "https://www.zhihu.com/question/2112189018922403135?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-8ca983e8485c04039ee3522780dc82e9.jpg",
+                                                  "Summary":  "界面新闻记者｜宋佳楠 近期，不少网友在个税APP内发现新增了“平台内的经营”收入明细栏目，闲鱼、千岛等二手平台的交易数据被展示出来。 有网友晒出截图，相关栏目内出现几百元到数万元不等的平台销售货物收入记录。有人疑惑，自己只是偶尔转手旧衣物、旧数码产品等，折价卖出难道也要报税缴税？也有网友担心，平台上报数据之后会自动产生税款，后续面临补税、滞纳金的风险。 网友在社交平台上晒出的涉及二手平台的税款信息 12…"
+                                              },
+                                              {
+                                                  "Title":  "路虎卫士倒车能爬上轿车车顶，这种越野能力放在城市道路上，到底是本事还是隐患？",
+                                                  "Url":  "https://www.zhihu.com/question/2111562810194916086?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-33d8c1fd19aa8418de60c263ec456055.jpg",
+                                                  "Summary":  "12 月 2 日早 8 点 32 分，石家庄新华区新华路与华安街路口，一辆路虎卫士先追尾前方的问界 M8，随后挂倒挡后倒，顺着后方一辆老款本田奥德赛的车头爬上了车顶，后半段还压在再往后一辆红色 SUV 的引擎盖上。三车受损，无人伤亡，责任认定还没通报。 [图片] 卫士 110 接近角 38°、离去角 40°，空气悬架最高把离地间隙抬到 291mm，整备质量 2.6 吨。同一套通过性，在越野场地叫本事，在早高峰路口就成了一辆车倒着爬上另一辆车的车顶。…"
+                                              },
+                                              {
+                                                  "Title":  "短途蹭饭商务座将成历史，高铁商务座起步价100千米算，有车次30元商务座将涨至约200元，有何影响？",
+                                                  "Url":  "https://www.zhihu.com/question/2112157116400247163?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic4.zhimg.com/v2-8c9369bc3bef84f4610db03efcd0dcdb.jpg",
+                                                  "Summary":  "国铁集团12月28日施行新规，“短途蹭饭商务座”将成历史。 据极目新闻报道，近日，记者注意到，铁路12306官网更新了《中国国家铁路集团有限公司铁路客运价格规则》，其中对旅客票价的起码里程进行调整， 新规将于2026年12月28日起施行。 [图片] 根据新规，普速旅客列车硬座、软座客票起码里程为20千米，空调票20千米，加快票100千米，卧铺票400千米。动车组旅客列车二等座、多功能座、一等座、优选一等座、特等座等为20千米， 商务座100…"
+                                              },
+                                              {
+                                                  "Title":  "如何评价凡人修仙传203集？",
+                                                  "Url":  "https://www.zhihu.com/question/2110079622146678886?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic3.zhimg.com/v2-481b804861d90d2a6e305323ca34bd86.jpg",
+                                                  "Summary":  "(ღ˘︶˘ღ)"
+                                              },
+                                              {
+                                                  "Title":  "如何看待谷歌Antigravity（Gemini开发平台）开始支持中国香港、中国澳门地区？",
+                                                  "Url":  "https://www.zhihu.com/question/2111929392238806207?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic3.zhimg.com/v2-e3289856f7cd5e738d5eb0ff5be7591e.jpg",
+                                                  "Summary":  "IT之家 12 月 3 日消息，当地时间 12 月 3 日，谷歌更新了 FAQ 页面，其中 Google Antigravity 支持地区中新增了 Hong Kong（香港）和 Macau（澳门）两个地区。当然，中国台湾地区此前已提供支持。 [图片] 据香港科技媒体《流动日报》今日报道，Antigravity 已能够在香港地区直连，用户不必更改账号地区即可访问 Antigravity（AGY）平台。香港《经济日报》及其他科技媒体也报道了此次地区开放消息。 模型支持方面，Gemini 4 Hydrogen …"
+                                              },
+                                              {
+                                                  "Title":  "网友主动退还公司错发工资，后被以绩效不达标为由辞退，当事人怀疑辞退和还工资有关，真的有关吗？该怎么办？",
+                                                  "Url":  "https://www.zhihu.com/question/2111837763486218226?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic3.zhimg.com/v2-15c9885c2487fb2333d49b0005fa6ae6.jpg",
+                                                  "Summary":  "[图片] [图片] [图片]"
+                                              },
+                                              {
+                                                  "Title":  "为什么王漫妮在上海当个柜员，都能当出优越感，觉得比公务员强？",
+                                                  "Url":  "https://www.zhihu.com/question/415822512?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-c5f244c70151449eafafa8cdf281d461.jpg",
+                                                  "Summary":  "王漫妮回家的时候，看不起公务员，看不起这个看不起那个，还在那一直回忆卖衣服的时候，给别人鞠躬的场景。给别人低三下四的鞠躬就这么有意思吗？还鞠躬鞠上瘾了？"
+                                              },
+                                              {
+                                                  "Title":  "马的性子那么烈怎么被驯服的？",
+                                                  "Url":  "https://www.zhihu.com/question/663075229?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic4.zhimg.com/v2-1eab53f617af2b2e552458badf55480b.jpg",
+                                                  "Summary":  "听说马断腿了会把自己跑死，那么烈的动物如何被人类给驯服的？"
+                                              },
+                                              {
+                                                  "Title":  "如何评价2026年12月米哈游《绝区零》3.4版本，新AI女角色Jinni？",
+                                                  "Url":  "https://www.zhihu.com/question/2111948324542719974?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-2592cc8282fc807f84b501d31f477b55.png",
+                                                  "Summary":  "[图片] [图片]"
+                                              },
+                                              {
+                                                  "Title":  "比特币跌破43000美元，日内跌超16%，创2024年2月以来新低，还会持续下跌吗？",
+                                                  "Url":  "https://www.zhihu.com/question/2112448347923669233?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic3.zhimg.com/v2-6f8c9bb4293615faf0992258a132ee6e.jpg",
+                                                  "Summary":  "12月5日，AI和量子计算引发资产安全性担忧，比特币跌破43000美元，创2024年2月以来新低，日内跌超16%。 比特币跌破43000美元"
+                                              },
+                                              {
+                                                  "Title":  "黄仁勋的美国参议院听证会为何议员会问出「猫王还活着吗」「晚上出发能登陆太阳吗」这种离谱问题？有何用意？",
+                                                  "Url":  "https://www.zhihu.com/question/2112186142477111302?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic1.zhimg.com/v2-08ff23b820b2c867b6a53d38bf08b32c.jpg",
+                                                  "Summary":  "“你相信猫王还活着吗？”“你觉得晚上出发，就能登陆太阳吗？”“你觉得这很好笑吗？”“你是唯一一个不看自己公司新闻的CEO吗？” 当地时间12月3日，英伟达首席执行官黄仁勋在美国参议院银行委员会接受了长达三个多小时的公开质询。其间，一些美国议员抛出了大量颇为出人意料的问题。 猫王、登陆太阳、福尔摩斯共和党参议员约翰·肯尼迪刚开始提问，就谈起了黄仁勋前一天参加科技大会的表现。 前一天，黄仁勋曾意外现身英伟达G…"
+                                              },
+                                              {
+                                                  "Title":  "如何评价《一人之下》最新话：黑管儿就是张楚岚的爹？",
+                                                  "Url":  "https://www.zhihu.com/question/2112078672291160766?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-131d30ea89a3c692e6b3abbb07be6485.jpg",
+                                                  "Summary":  ""
+                                              },
+                                              {
+                                                  "Title":  "《我爱我家》是否被过誉？",
+                                                  "Url":  "https://www.zhihu.com/question/288081526?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/3126bc803feed4621282df637f750a51.jpg",
+                                                  "Summary":  "一个老套的剧 不新鲜 不活泼 今天年轻人已经无人记得 也造不成深刻影响 是否被过誉？和武林外传比又如何？"
+                                              },
+                                              {
+                                                  "Title":  "大家都是如何理解《后会友期》节目中张萌对马天宇的感情？",
+                                                  "Url":  "https://www.zhihu.com/question/2103812161579508165?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-58e5333bd09faa8e0841e6c15b83a6b5.jpg",
+                                                  "Summary":  "最近看了芒果TV录制发布的一档综艺节目《后会友期》。其中马天宇、张萌两个嘉宾有各自的人格魅力。但张萌对于马天宇那种修复感情的执念用我的“异性关系”中的认知是无法理解的。所以希望从如下角度获得大家对于这个事情的观点和看法： 1. 张萌对马天宇到底是“姐弟式照顾”，还是想发展进一步亲密关系？单方面把非血缘关系认作“家人”是否越界、是否奇怪？ 2. 为什么毛不易类似的关于亲密关系的公开表达被严厉批评，而张萌这种…"
+                                              },
+                                              {
+                                                  "Title":  "读《三国志》时，应该怎样看待《三国演义》留下的「尊刘贬曹」印象？",
+                                                  "Url":  "https://www.zhihu.com/question/2109276279296086524?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic3.zhimg.com/v2-fc0cfadbac49f550619d3b4f89ff0922.jpg",
+                                                  "Summary":  "我从小说入门三国，很长时间都天然觉得蜀汉更「正统」。后来接触史书，发现曹魏、孙吴和蜀汉的叙事复杂得多。读者该如何区分文学立场与历史判断？"
+                                              },
+                                              {
+                                                  "Title":  "对于「墓主人」而言，「盗墓」和「考古」有什么区别？",
+                                                  "Url":  "https://www.zhihu.com/question/2111892482027938165?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-bfa448964bb89d48685d6df8b8077c35.jpg",
+                                                  "Summary":  "请从墓主人的角度分析，谢谢！"
+                                              },
+                                              {
+                                                  "Title":  "张展硕以3分31秒81破世界纪录，夺得短池世锦赛男子400米自由泳金牌，如何评价他的亮眼表现？",
+                                                  "Url":  "https://www.zhihu.com/question/2111930470720201235?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic4.zhimg.com/v2-1f56918c98533ab7aa981c11c334064b.jpg",
+                                                  "Summary":  "在刚刚结束的2026年世界短池游泳锦标赛男子400米自由泳决赛中，中国选手张展硕以3分31秒81破世界纪录并夺得冠军。这是中国队本届赛事第二枚金牌。 破世界纪录！张展硕夺得短池世锦赛男子400米自由泳金牌 更多资讯请下载央视新闻客户端"
+                                              },
+                                              {
+                                                  "Title":  "日本的地铁车站和民宅这么近距离是如何处理噪音和震动等问题的？",
+                                                  "Url":  "https://www.zhihu.com/question/9311150998?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic1.zhimg.com/v2-fe4437f9a8d1f5473676d45d5ecbdc90.png",
+                                                  "Summary":  "[图片] [图片]"
+                                              },
+                                              {
+                                                  "Title":  "玻璃硬盘空间大，能不能代替普通硬盘？",
+                                                  "Url":  "https://www.zhihu.com/question/2046112796560077627?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "https://pic2.zhimg.com/v2-6d25fa4a71f442aa30b2129898e383e1.jpg",
+                                                  "Summary":  "目前玻璃硬盘小规模量产 P.S. 原提问和描述都说成了“玻璃磁盘”但它并不是“磁”盘，故更正）"
+                                              },
+                                              {
+                                                  "Title":  "新家刚装修好，有什么比较好的除甲醛的方法吗？",
+                                                  "Url":  "https://www.zhihu.com/question/2063012230350878549?utm_medium=openapi_platform\u0026utm_source=b38f6831b176",
+                                                  "ThumbnailUrl":  "",
+                                                  "Summary":  "我家装修好了，想带小孩快点住进去，有什么比较快速除甲醛的方法吗？"
+                                              }
+                                          ]
+                            }
+               }
+}

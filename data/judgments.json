@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-05T18:05:00+08:00",
+  "snapshot_at": "2026-12-05T16:53:59+08:00",
+  "method": "zhihu-cli search zhihu + search global on curated 4 pairs; no hot refresh; no zhida; no snapshot rewrite",
+  "prompt": "judge_prompt.txt",
+  "pair_count": 4,
+  "quota_note": {
+    "start": {
+      "global_search_used": 12,
+      "zhihu_search_used": 14,
+      "remaining": {
+        "global": 4988,
+        "zhihu": 4986
+      }
+    },
+    "end": {
+      "global_search_used": 25,
+      "zhihu_search_used": 23,
+      "remaining": {
+        "global": 4975,
+        "zhihu": 4977
+      }
+    },
+    "consumed_this_run": {
+      "global_search": 13,
+      "zhihu_search": 9
+    }
+  },
+  "notes": [
+    "corroborated 需要至少两个独立外部来源实质指向同一判定；热榜两条自身不算。",
+    "本轮仅第1对升为 consistent；第2–4对外部取证后仍为 speculative。",
+    "拒绝例（西游记↔凡人修仙传等）不进入 judgments。",
+    "原始搜索回执见 tmp/search_receipts/。"
+  ],
+  "judgments": [
+    {
+      "id_a": "2112199119024427845",
+      "id_b": "2112448347923669233",
+      "title_a": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "title_b": "比特币跌破43000美元，日内跌超16%，创2024年2月以来新低，还会持续下跌吗？",
+      "url_a": "https://www.zhihu.com/question/2112199119024427845",
+      "url_b": "https://www.zhihu.com/question/2112448347923669233",
+      "is_golden_sample": true,
+      "cross_domain": true,
+      "shared_entities": [
+        "AI（两侧标题/摘要共同指向AI相关冲击）",
+        "密码学/资产安全（P-256证书信任；比特币摘要写资产安全性担忧）",
+        "支撑：Mozilla、密码分析突破、P-256（来自谷歌条摘要）",
+        "支撑：量子计算（来自比特币条摘要）"
+      ],
+      "judgment": {
+        "relation": "same_underlying_event",
+        "confidence": "consistent",
+        "old_confidence": "speculative",
+        "rationale": "外部搜索后升为 consistent（仍非 corroborated）：澎湃与网易等多源分别确认 12/3 谷歌+Mozilla 弃用 P-256/经典密码分析进展叙事，以及 12/5 比特币跌破 43000 被归因于 AI/量子冲击密码体系的恐慌；手机网易网一篇进一步把「P-256 被攻破」传闻、谷歌/Mozilla 弃用 P-256 与币圈暴跌写进同一叙述。但澎湃写明「目前没有证据证明浏览器厂商调整与情报机构披露是同一项发现」，且 OpenAI 否认 P=BQP/P-256 攻破传闻，故不能把「同一底层突破已证实」标为 corroborated。",
+        "evidence_quotes": [
+          "【澎湃新闻·全网搜索】谷歌将停止信任使用P‑256 的CA密钥,加速后量子迁移 | https://www.thepaper.cn/newsDetail_forward_34632497 | 「美国当地时间12月3日,谷歌与火狐浏览器开发商Mozilla分别宣布将弃用椭圆曲线加密算法 P-256(secp256r1)。…Mozilla在声明中称:“相关发现的性质未向Mozilla披露,但我们理解,至少一种被广泛部署的公钥密码系统在经典密码分析上取得了重大进展。”…这一动作恰逢美英情报机构发布密码学安全警告,但目前没有证据证明,浏览器厂商的调整与情报机构披露的是同一项发现。」",
+          "【界面新闻·全网搜索】比特币跌破43000美元 | https://www.jiemian.com/article/15412006.html | 「AI和量子计算引发资产安全性担忧,比特币跌破43000美元,创2024年2月以来新低,日内跌超16%。」",
+          "【网易·全网搜索】加密货币,超53万人爆仓!比特币跌破43000美元|量子计算 | https://www.163.com/dy/article/LDCTV0SB053469RG.html | 「引发此次恐慌的,是AI与量子计算可能冲击现有密码体系的技术预警:Anthropic披露了一项量子算法研究成果,美国国家安全局等机构随后发出警告,八家科技巨头联署支持加快后量子密码迁移。」",
+          "【手机网易网·全网搜索】P=BQP已证实、P-256被攻破?“惊天爆料”引爆币圈大屠杀,OpenAI紧急否认 | https://m.163.com/dy/article/LDCVF8NL05198NMR.html | 「一场未经证实的关于人工智能在密码学领域取得根本性突破的传闻,精准击穿了加密货币市场的脆弱防线…OpenAI的现任研究人员及科学家随后迅速且明确地否认了这一说法。…受此传闻影响,比特币价格一度暴跌22%至41985美元…12月3日, 谷歌 与Mozilla分别宣布将弃用P-256椭圆曲线加密算法。」"
+        ],
+        "evidence_source": "zhihu-cli search global + search zhihu; receipts in tmp/search_receipts/p1_*",
+        "evidence_note": "已用知乎搜索与全网搜索补外部证据；多源叙述一致指向同一波 AI/密码学恐慌，但「同一底层突破」未被两家独立来源坐实，且有否认与保留，故为 consistent 而非 corroborated。"
+      },
+      "searches_used": [
+        "search global --query 'Google Chrome ECDSA P-256 CA Mozilla 2026'",
+        "search global --query '比特币 跌破 43000 AI 量子计算'",
+        "search global --query '比特币 下跌 密码学 突破 OR P-256 OR 量子计算 Google'",
+        "search global --query '界面新闻 比特币跌破43000 AI 量子计算'",
+        "search zhihu --query '谷歌 淘汰 P-256 CA 证书'",
+        "search zhihu --query '比特币跌破43000 AI 量子'",
+        "search zhihu --query 'P-256 比特币 量子 密码学'"
+      ]
+    },
+    {
+      "id_a": "2112199119024427845",
+      "id_b": "2112495874643342726",
+      "title_a": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "title_b": "如何评价 OpenAI 公开最新成果，宣称否定四维光滑庞加莱猜想？",
+      "url_a": "https://www.zhihu.com/question/2112199119024427845",
+      "url_b": "https://www.zhihu.com/question/2112495874643342726",
+      "is_golden_sample": false,
+      "cross_domain": true,
+      "shared_entities": [
+        "AI突破叙事",
+        "基础数学/密码学假设受冲击（一侧椭圆曲线信任，一侧拓扑猜想）"
+      ],
+      "judgment": {
+        "relation": "related_topic",
+        "confidence": "speculative",
+        "old_confidence": "speculative",
+        "rationale": "外部搜索后仍为 speculative：澎湃等确认谷歌/Mozilla P-256 弃用；什么值得买/搜狐等确认 OpenAI 数学仓库更新宣称否定四维光滑庞加莱猜想。但对「P-256 + 庞加莱」联合查询未找到任何同时讨论二者、主张同波或同源的外部来源，仅有「AI 冲击基础假设」主题共现，故不能升档。",
+        "evidence_quotes": [
+          "【澎湃新闻·全网搜索】谷歌将停止信任使用P‑256 的CA密钥 | https://www.thepaper.cn/newsDetail_forward_34632497 | 「美国当地时间12月3日,谷歌与火狐浏览器开发商Mozilla分别宣布将弃用椭圆曲线加密算法 P-256(secp256r1)。」",
+          "【什么值得买·全网搜索】AI给出的四维庞加莱猜想证明,为什么还不能直接算定论 | https://post.smzdm.com/p/anv570r2/ | 「北京时间2026年12月5日上午9点03分,OpenAI在其公开 数学 仓库openai/math合并了一条更新:六篇新论文,外加配套的Lean形式化文件。…Lean and Comparator were not run as part of preparing this PR」",
+          "【搜狐·全网搜索】OpenAI公布六篇论文,挑战四维光滑庞加莱猜想 | https://www.sohu.com/a/1110805776_121885030 | 「当地时间2026年12月4日,OpenAI在GitHub上发布了六篇数学论文,声称推翻了低维拓扑学中长期未解的四维光滑庞加莱猜想。」",
+          "【取证说明】search global --query 'OpenAI Poincare conjecture Chrome P-256 certificate' 等联合查询：回执中无同时覆盖 P-256 CA 与庞加莱猜想并主张关联的条目。"
+        ],
+        "evidence_source": "zhihu-cli search global + search zhihu; receipts in tmp/search_receipts/p2_*",
+        "evidence_note": "已用搜索分别核实两侧事件，但未找到连接二者的外部来源；仍为 speculative 主题共振。"
+      },
+      "searches_used": [
+        "search global --query 'OpenAI 四维光滑庞加莱猜想 2026'",
+        "search global --query 'OpenAI Poincare conjecture Chrome P-256 certificate'",
+        "search zhihu --query 'OpenAI 否定 四维光滑庞加莱猜想'"
+      ]
+    },
+    {
+      "id_a": "2112152076054688842",
+      "id_b": "2112311755045070718",
+      "title_a": "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
+      "title_b": "怎样看待腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分？",
+      "url_a": "https://www.zhihu.com/question/2112152076054688842",
+      "url_b": "https://www.zhihu.com/question/2112311755045070718",
+      "is_golden_sample": false,
+      "cross_domain": false,
+      "shared_entities": [
+        "AI模型治理/访问控制",
+        "开源或外部模型使用门槛"
+      ],
+      "judgment": {
+        "relation": "related_topic",
+        "confidence": "speculative",
+        "old_confidence": "speculative",
+        "rationale": "外部搜索后仍为 speculative：什么值得买等确认 DeepSeek 披露《系统性风险管理政策摘要》并划出停止开源硬门槛；澎湃确认腾讯叫停 Token 额度试点、取消外部模型额度比例限制。两侧均为真实且同周的模型供给/访问边界调整，但联合检索未发现把二者写成同一政策波或互为因果的独立报道，故保持 related_topic/speculative。",
+        "evidence_quotes": [
+          "【什么值得买·全网搜索】不开源高危前沿模型,DeepSeek的安全规则落地卡在哪? | https://post.smzdm.com/p/a03v2wvw/ | 「2026年12月3日晚,DeepSeek在官网透明度中心挂出一份12页的《DeepSeek AI系统性风险管理政策摘要》,第一次白纸黑字写清了什么情况下会叫停开源。」",
+          "【什么值得买·全网搜索】DeepSeek给开源设了道门槛:三级风险怎么划,什么模型不会再开源 | https://post.smzdm.com/p/anv5o6g0/ | （同主题回执确认三级风险与开源门槛叙述）",
+          "【澎湃新闻·全网搜索】腾讯致歉:叫停Token额度试点 | https://www.thepaper.cn/newsDetail_forward_34633275 | 「12月4日,…腾讯在内网发布全员信,叫停此前Token(词元)额度试点并致歉,宣布自12月7日起取消外部模型额度比例限制。」",
+          "【取证说明】search zhihu --query 'DeepSeek 停止开源 腾讯 外部模型额度'：未见将两事件论证为同一暗线的独立外部稿件。"
+        ],
+        "evidence_source": "zhihu-cli search global + search zhihu; receipts in tmp/search_receipts/p3_*",
+        "evidence_note": "已用搜索分别核实 DeepSeek 开源门槛与腾讯取消外部模型额度；无互证关联稿，仍为 speculative。"
+      },
+      "searches_used": [
+        "search global --query 'DeepSeek stop open source high-risk safety buffer 2026'",
+        "search global --query 'Tencent cancel external model token quota limit'",
+        "search zhihu --query 'DeepSeek 高危领域 停止开源'",
+        "search zhihu --query '腾讯 取消 外部模型 额度限制'",
+        "search zhihu --query 'DeepSeek 停止开源 腾讯 外部模型额度'"
+      ]
+    },
+    {
+      "id_a": "2112199853606434033",
+      "id_b": "2112186142477111302",
+      "title_a": "如何看待特朗普称「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座」？",
+      "title_b": "黄仁勋的美国参议院听证会为何议员会问出「猫王还活着吗」「晚上出发能登陆太阳吗」这种离谱问题？有何用意？",
+      "url_a": "https://www.zhihu.com/question/2112199853606434033",
+      "url_b": "https://www.zhihu.com/question/2112186142477111302",
+      "is_golden_sample": false,
+      "cross_domain": true,
+      "shared_entities": [
+        "美国联邦政治",
+        "AI产业（数据中心电费 / AI芯片巨头听证）",
+        "12月3日前后美方动作"
+      ],
+      "judgment": {
+        "relation": "related_topic",
+        "confidence": "speculative",
+        "old_confidence": "speculative",
+        "rationale": "外部搜索后仍为 speculative：极目新闻/腾讯新闻等确认特朗普 12/3 签署加快能源审批并约束 AI 数据中心电费的法案，并引用「中国 4 年 11 座核电站」对比；环球网转新华社、中新网等确认黄仁勋同日出席参议院银行委员会听证。虽有稿件写特朗普场外声援黄仁勋，但未发现把「核电/AI 数据中心法案」与「英伟达听证」论证为同一政策波或强相关暗线的独立来源，日期与人物共现不足以上升档。",
+        "evidence_quotes": [
+          "【极目新闻·全网搜索】特朗普对比中美基建速度:中国在过去4年里建成了11座核电站… | https://www.ctdsb.net/c1476_202612/2922156.html | 「美国总统特朗普当地时间12月3日签署一项法案,旨在加快能源和基础设施项目的联邦审批流程,并确保新建的人工智能数据中心不会增加消费者的电费账单。…对比中美基建速度称:“中国在过去4年里建成了11座核电站,而美国在40年里才建成了一座。”」来源标注 CCTV国际时讯。",
+          "【腾讯新闻·全网搜索】特朗普拿中美基建对比!4年11座核电站说法… | https://news.qq.com/rain/a/20261205A0765D00 | 「当地时间 12月3日 ,特朗普在美国内政部签署《 2026年两党美国可负担性与就业法案》。…并要求新建的AI数据中心“不增加消费者的电费账单”。」",
+          "【环球网转新华社·全网搜索】黄仁勋出席美国参议院听证会 | https://world.huanqiu.com/article/4UHl6e1SNBA | 「新华社华盛顿12月3日电 美国芯片巨头英伟达公司首席执行官黄仁勋3日上午出席国会参议院银行委员会举行的公开听证会,就维护美国在人工智能领域的优势和遵守芯片出口管制等话题接受质询。」",
+          "【极目新闻·全网搜索】黄仁勋听证会上遭“炮轰”,特朗普场外声援 | https://www.ctdsb.net/c1476_202612/2922607.html | 「共和党参议员约翰·肯尼迪言辞尖锐,讽刺黄仁勋“天真”,反问他是否相信“猫王”仍然在世。…听证会期间,美国总统特朗普在社交媒体上发文抨击沃伦,为黄仁勋辩护。」"
+        ],
+        "evidence_source": "zhihu-cli search global + search zhihu; receipts in tmp/search_receipts/p4_*",
+        "evidence_note": "已用搜索核实两侧 12/3 事件；特朗普声援黄仁勋≠核电法案与听证同源。仍为 speculative。"
+      },
+      "searches_used": [
+        "search global --query 'Trump AI data center electricity bill nuclear plants bill December 2025'",
+        "search global --query '特朗普 签署 核电站 11座 AI数据中心 电费 12月3日'",
+        "search global --query 'Jensen Huang Senate Banking Committee hearing Elvis Presley December 2025'",
+        "search global --query '黄仁勋 参议院银行委员会 听证会 新华社 12月3日'",
+        "search global --query 'Huang Nvidia Senate hearing Trump AI data center energy same week'",
+        "search zhihu --query '特朗普 核电站 AI数据中心 电费'",
+        "search zhihu --query '黄仁勋 参议院 听证会 猫王'"
+      ]
+    }
+  ]
+}

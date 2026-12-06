@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-05T17:07:05+08:00",
+  "snapshot_at": "2026-12-05T16:53:59+08:00",
+  "method": "local_entity_cooccurrence_plus_semantic_similarity_filter; no exhaustive LLM pairwise; no network/quota APIs",
+  "item_count": 30,
+  "pairs": [
+    {
+      "id_a": "2112199119024427845",
+      "id_b": "2112448347923669233",
+      "title_a": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "title_b": "比特币跌破43000美元，日内跌超16%，创2024年2月以来新低，还会持续下跌吗？",
+      "url_a": "https://www.zhihu.com/question/2112199119024427845",
+      "url_b": "https://www.zhihu.com/question/2112448347923669233",
+      "shared_entities": [
+        "AI（两侧标题/摘要共同指向AI相关冲击）",
+        "密码学/资产安全（P-256证书信任；比特币摘要写资产安全性担忧）",
+        "支撑：Mozilla、密码分析突破、P-256（来自谷歌条摘要）",
+        "支撑：量子计算（来自比特币条摘要）"
+      ],
+      "domains": [
+        "tech",
+        "crypto",
+        "security",
+        "ai",
+        "finance"
+      ],
+      "cross_domain": true,
+      "relation_hypothesis": "same_underlying_event",
+      "why_candidate": "谷歌条写P-256因密码分析突破被淘汰且标题追问AI发现了什么；比特币条摘要写『AI和量子计算引发资产安全性担忧』致大跌——形成技术安全冲击→加密资产定价的跨域暗线假设，待后续取证，非已证实。",
+      "is_golden_sample": true
+    },
+    {
+      "id_a": "2112199119024427845",
+      "id_b": "2112495874643342726",
+      "title_a": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "title_b": "如何评价 OpenAI 公开最新成果，宣称否定四维光滑庞加莱猜想？",
+      "url_a": "https://www.zhihu.com/question/2112199119024427845",
+      "url_b": "https://www.zhihu.com/question/2112495874643342726",
+      "shared_entities": [
+        "AI突破叙事",
+        "基础数学/密码学假设受冲击（一侧椭圆曲线信任，一侧拓扑猜想）"
+      ],
+      "domains": [
+        "ai",
+        "tech",
+        "math",
+        "crypto",
+        "security"
+      ],
+      "cross_domain": true,
+      "relation_hypothesis": "related_topic",
+      "why_candidate": "同窗口内『AI攻破经典数学/密码学假设』叙事并存：P-256标题点名AI，OpenAI条宣称否定四维光滑庞加莱猜想。可能只是主题共振而非同一事件；列为相关话题候选供后续证据检索，不宣称同源。",
+      "is_golden_sample": false
+    },
+    {
+      "id_a": "2112152076054688842",
+      "id_b": "2112311755045070718",
+      "title_a": "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
+      "title_b": "怎样看待腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分？",
+      "url_a": "https://www.zhihu.com/question/2112152076054688842",
+      "url_b": "https://www.zhihu.com/question/2112311755045070718",
+      "shared_entities": [
+        "AI模型治理/访问控制",
+        "开源或外部模型使用门槛"
+      ],
+      "domains": [
+        "ai",
+        "tech"
+      ],
+      "cross_domain": false,
+      "relation_hypothesis": "related_topic",
+      "why_candidate": "同周两条都在谈AI模型供给边界：DeepSeek以高危安全缓冲卡住开源，腾讯回撤外部模型额度限制。同域政策共振，非同一公司事件；作相关话题候选。",
+      "is_golden_sample": false
+    },
+    {
+      "id_a": "2112199853606434033",
+      "id_b": "2112186142477111302",
+      "title_a": "如何看待特朗普称「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座」？",
+      "title_b": "黄仁勋的美国参议院听证会为何议员会问出「猫王还活着吗」「晚上出发能登陆太阳吗」这种离谱问题？有何用意？",
+      "url_a": "https://www.zhihu.com/question/2112199853606434033",
+      "url_b": "https://www.zhihu.com/question/2112186142477111302",
+      "shared_entities": [
+        "美国联邦政治",
+        "AI产业（数据中心电费 / AI芯片巨头听证）",
+        "12月3日前后美方动作"
+      ],
+      "domains": [
+        "politics",
+        "ai",
+        "tech",
+        "energy"
+      ],
+      "cross_domain": true,
+      "relation_hypothesis": "related_topic",
+      "why_candidate": "特朗普条摘要含加快审批并约束AI数据中心电费；黄仁勋条为同日前后参议院银行委员会质询英伟达CEO。政治×AI基建审查的跨域主题共振，是否同波政策压力需后续取证。",
+      "is_golden_sample": false
+    }
+  ],
+  "rejected_examples": [
+    {
+      "id_a": "1924912454988731256",
+      "id_b": "2110079622146678886",
+      "title_a": "《西游记》中，真的是大海里是水，但龙宫内是干的吗？如果是的话，各个人物进龙宫时怎么晾干衣服？",
+      "title_b": "如何评价凡人修仙传203集？",
+      "reason": "同属娱乐/虚构作品讨论（西游记设定 vs 凡人修仙传剧集），无共享真实世界事件或跨域因果；典型同板娱乐巧合，应剔除出暗线候选。",
+      "reject_rule": "same_board_entertainment_no_shared_real_event"
+    },
+    {
+      "id_a": "2112199119024427845",
+      "id_b": "2111929392238806207",
+      "title_a": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "title_b": "如何看待谷歌Antigravity（Gemini开发平台）开始支持中国香港、中国澳门地区？",
+      "reason": "虽同为谷歌、且摘要均指向12月3日动态，但一为Chrome/CA密码学信任，一为Antigravity/Gemini地区开放，仅共享公司名与日期，缺少共同底层事件证据。",
+      "reject_rule": "same_org_date_coincidence_different_products"
+    },
+    {
+      "id_a": "2111075898581574010",
+      "id_b": "2111562810194916086",
+      "title_a": "如何评价小米YU7GT 将于 2027 年 1 月 1 日起上调售价至 40.99 万元起？",
+      "title_b": "路虎卫士倒车能爬上轿车车顶，这种越野能力放在城市道路上，到底是本事还是隐患？",
+      "reason": "同属汽车话题但事件无关：一是小米YU7GT调价预告，一是石家庄路虎卫士交通事故；无实体共现支撑暗线。",
+      "reject_rule": "same_board_unrelated_events"
+    },
+    {
+      "id_a": "2109276279296086524",
+      "id_b": "1924912454988731256",
+      "title_a": "读《三国志》时，应该怎样看待《三国演义》留下的「尊刘贬曹」印象？",
+      "title_b": "《西游记》中，真的是大海里是水，但龙宫内是干的吗？如果是的话，各个人物进龙宫时怎么晾干衣服？",
+      "reason": "均为古典文学/文化阅读讨论，无突发公共事件交集，不作暗线。",
+      "reject_rule": "same_board_culture_no_shared_event"
+    },
+    {
+      "id_a": "2112078672291160766",
+      "id_b": "2110079622146678886",
+      "title_a": "如何评价《一人之下》最新话：黑管儿就是张楚岚的爹？",
+      "title_b": "如何评价凡人修仙传203集？",
+      "reason": "同属国漫/仙侠娱乐作品连载讨论，无跨域真实事件纽带。",
+      "reject_rule": "same_board_entertainment_no_shared_real_event"
+    }
+  ],
+  "notes": [
+    "本阶段只提名候选并说明理由，不做 corroborated/consistent/speculative 三级判定，不宣称已证实关联。",
+    "黄金样例必须保留：谷歌P-256 CA ↔ 比特币跌破。",
+    "必拒样例：西游记龙宫 ↔ 凡人修仙传。"
+  ]
+}

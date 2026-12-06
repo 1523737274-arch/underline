@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script data-aiworks-event-tracking-bridge="1" data-aiworks-event-tracking-sha256="sha256-EoPGuFoq/s3r6h+3VAlMJ15toAPmybAFkhWE58QcZqI=" data-aiworks-event-tracking-ticket="__AIWORKS_EVENT_TRACKING_TICKET__">(()=>{try{const current=document.currentScript,ticket=current&&current.dataset.aiworksEventTrackingTicket,placeholder='__'+'AIWORKS_EVENT_TRACKING_TICKET'+'__';if(!ticket||ticket===placeholder)return;let sent=false;const send=data=>{if(sent)return false;let body;try{body=JSON.stringify({...data,deploy_uuid:ticket})}catch{return false}if(new TextEncoder().encode(body).byteLength>1048576)return false;sent=true;fetch("https://tracking.aiworks.site/api/v1/event_tracking",{method:'POST',headers:{'content-type':'application/json'},body,credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});return true};if(self===top){const pageShow=()=>send({member_id:null,member_hash_id:null,client_id:null,element_type:'Page',log_type:'Show',view_url:location.href,is_iframe_show:0,client_timestamp:Date.now(),p_platform:'desktopweb'});if(document.readyState==='complete')queueMicrotask(pageShow);else addEventListener('load',pageShow,{once:true});return}const allowed=origin=>{try{const url=new URL(origin),host=url.hostname.toLowerCase();return url.protocol==='https:'&&(host==='zhihu.com'||host.endsWith('.zhihu.com'))}catch{return false}};const receive=event=>{if(sent||event.source!==parent||!allowed(event.origin))return;const data=event.data;if(!data||Array.isArray(data)||Object.prototype.toString.call(data)!=='[object Object]')return;if(send(data))removeEventListener('message',receive)};addEventListener('message',receive)}catch{}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗线 · Underline</title>
+<style>
+  :root {
+    /* Incumbent dark Operate palette */
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --line: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --spec: #64748b; /* border / rail stroke language */
+    --spec-text: #94a3b8; /* readable text stand-in for #64748b on deep bg */
+    --consist: #eab308;
+    --corr: #22c55e;
+    --surface-deep: #0b1220;
+    --surface-hover: #172033;
+    --surface-active: #1e3a5f;
+    --cache-bg: #172554;
+    --cache-line: #1d4ed8;
+    --cache-text: #bfdbfe;
+    --focus-ring: #93c5fd;
+    --selection-bg: #1e3a5f;
+    --selection-fg: #f8fafc;
+
+    /* 4-based spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+
+    /* Typographic roles (Operate: fixed rem, tight scale) */
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    --text-title: 1.25rem;   /* 20 */
+    --text-heading: 1.125rem; /* 18 */
+    --text-subhead: 1rem;    /* 16 */
+    --text-body: 0.875rem;   /* 14 */
+    --text-label: 0.8125rem; /* 13 */
+    --text-meta: 0.75rem;    /* 12 */
+    --text-micro: 0.6875rem; /* 11 */
+    --lh-tight: 1.4;
+    --lh-body: 1.6;
+    --lh-meta: 1.5;
+    --track-dark: 0.01em;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-pill: 999px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    letter-spacing: var(--track-dark);
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    height: 100vh; /* lock desktop viewport; panes scroll inside */
+    overflow: hidden;
+  }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  /* —— Start curtain: typographic 「暗线」 over moving undercurrents —— */
+  .start-screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: #08111c;
+    overflow: hidden;
+  }
+  .start-screen[hidden] { display: none !important; }
+  #startThreads {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .start-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: -6vh;
+  }
+  .start-title {
+    margin: 0;
+    font-family: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+    font-weight: 400;
+    font-size: clamp(4.25rem, 13vw, 7rem);
+    letter-spacing: 0.42em;
+    padding-left: 0.42em; /* keep the two characters optically centered */
+    line-height: 1;
+    color: #f3efe6;
+    font-feature-settings: "kern" 0;
+  }
+  .start-enter {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: max(44px, 8.5vh);
+    transform: translateX(-50%);
+    margin: 0;
+    border: 0;
+    border-radius: 1px;
+    background: #eab308;
+    color: #1a1408;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    padding: 11px 36px 11px 42px;
+    min-width: 148px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .start-enter:hover { background: #f0c14b; }
+  .start-enter:active { background: #d4a017; }
+  .start-enter:focus-visible {
+    outline: 2px solid #f3efe6;
+    outline-offset: 4px;
+  }
+  .mode-link {
+    margin: 0;
+    margin-left: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: var(--text-meta);
+    line-height: var(--lh-meta);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .mode-link:hover { color: var(--accent); }
+  .mode-link:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .mode-link[hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .start-enter { transition: none; }
+  }
+
+  #appShell {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  #appShell[hidden] { display: none !important; }
+
+  header {
+    flex: 0 0 auto;
+    padding: var(--space-3) var(--space-5) var(--space-3);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .brand-btn {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: var(--text-title);
+    font-weight: 650;
+    line-height: var(--lh-tight);
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+  .brand-btn:hover { color: var(--accent); }
+  .brand-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .brand-mode {
+    color: var(--muted);
+    font-size: var(--text-label);
+    line-height: var(--lh-meta);
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: var(--text-label);
+    line-height: var(--lh-meta);
+    margin-top: var(--space-1);
+  }
+  .meta {
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: var(--lh-meta);
+  }
+  /* Summary is the conclusion: first after product name */
+  .summary-bar {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--surface-deep);
+    border: 1px solid var(--line);
+    font-size: var(--text-label);
+    line-height: var(--lh-body);
+    color: var(--text);
+    text-wrap: pretty;
+  }
+  .summary-bar strong {
+    color: #fde68a;
+    font-weight: 600;
+  }
+  .summary-bar[hidden], .cache-banner[hidden] { display: none !important; }
+  /* Cache is secondary provenance, denser and quieter */
+  .cache-banner {
+    margin-top: var(--space-2);
+    padding: 6px var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--cache-bg);
+    border: 1px solid var(--cache-line);
+    color: var(--cache-text);
+    font-size: var(--text-meta);
+    line-height: var(--lh-meta);
+  }
+  .today-banner {
+    margin-top: var(--space-2);
+    padding: 6px var(--space-3);
+    border-radius: var(--radius-sm);
+    background: #1a2332;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-meta);
+    line-height: var(--lh-meta);
+  }
+  .today-banner[hidden] { display: none !important; }
+  .status-slot {
+    display: none;
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-meta);
+    line-height: var(--lh-meta);
+  }
+  .status-slot.error {
+    display: block;
+    background: #450a0a;
+    border: 1px solid #b91c1c;
+    color: #fecaca;
+  }
+  .status-slot.quota {
+    display: block;
+    background: #422006;
+    border: 1px solid #b45309;
+    color: #fde68a;
+  }
+  .status-slot.info {
+    display: block;
+    background: var(--surface-deep);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  main {
+    display: flex;
+    flex: 1;
+    min-height: 0; /* fill leftover header space; internal panes scroll */
+  }
+  .list-pane {
+    width: min(700px, 56vw);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--line);
+    background: var(--surface-deep);
+    min-width: 0;
+    min-height: 0;
+  }
+  .list-scroll {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .list-body {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+  .list {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-deep);
+  }
+  .rail-col {
+    flex: 0 0 230px;
+    width: 230px;
+    position: relative;
+    border-left: 1px solid var(--panel);
+    background: linear-gradient(90deg, var(--surface-deep) 0%, #0a1424 100%);
+  }
+  #listRail {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .rail-legend {
+    flex: 0 0 auto;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-top: 1px solid var(--line);
+    background: var(--surface-deep);
+    font-size: var(--text-micro);
+    line-height: var(--lh-meta);
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .rail-legend .lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: var(--space-3);
+    white-space: nowrap;
+  }
+  .rail-legend i {
+    display: inline-block;
+    width: 22px;
+    height: 0;
+    border-top: 2px solid currentColor;
+    vertical-align: middle;
+  }
+  .rail-legend .lg-gold { color: var(--consist); }
+  .rail-legend .lg-gold i { border-top-width: 3px; }
+  .rail-legend .lg-blue { color: var(--accent); }
+  .rail-legend .lg-blue i { border-top-style: dashed; }
+  .rail-legend .lg-gray { color: var(--spec-text); }
+  .rail-legend .lg-gray i {
+    border-top-style: dashed;
+    border-top-width: 1.5px;
+    color: var(--spec);
+  }
+  .rail-legend .lg-note {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--muted);
+  }
+
+  .item {
+    padding: 10px var(--space-3) 10px 14px;
+    border-bottom: 1px solid var(--panel);
+    cursor: pointer;
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    min-height: 44px;
+  }
+  .item:hover { background: var(--surface-hover); }
+  .item.active {
+    background: var(--surface-active);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  .item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+    background: var(--surface-hover);
+  }
+  .rank {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: var(--text-body);
+    min-width: 1.75em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-tight);
+    padding-top: 1px;
+  }
+  .item-title {
+    flex: 1;
+    line-height: var(--lh-tight);
+    font-size: var(--text-body);
+  }
+  .mark {
+    font-size: var(--text-micro);
+    color: #fbbf24;
+    white-space: nowrap;
+    margin-top: var(--space-1);
+    font-weight: 500;
+  }
+
+  .detail {
+    flex: 1;
+    padding: var(--space-5) var(--space-6);
+    overflow-y: auto;
+    min-width: 0;
+  }
+  .detail h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-heading);
+    line-height: var(--lh-tight);
+    font-weight: 650;
+    text-wrap: balance;
+  }
+  .detail .sum {
+    color: var(--muted);
+    font-size: var(--text-label);
+    line-height: var(--lh-body);
+    margin: var(--space-3) 0 var(--space-4);
+    max-width: 72ch;
+    text-wrap: pretty;
+  }
+  .domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: var(--space-3);
+  }
+  .chip {
+    font-size: var(--text-micro);
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+    color: #cbd5e1;
+    line-height: 1.35;
+  }
+  .edge {
+    margin: var(--space-3) 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--panel);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--spec); /* incumbent confidence language */
+  }
+  .conf-corroborated { border-left-color: var(--corr); }
+  .conf-consistent { border-left-color: var(--consist); }
+  .conf-speculative { border-left-color: var(--spec); }
+  .badge {
+    font-size: var(--text-meta);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+    margin-right: 6px;
+    display: inline-block;
+    line-height: 1.4;
+  }
+  .badge.speculative { background: #475569; }
+  .badge.consistent { background: #854d0e; }
+  .badge.corroborated { background: #166534; }
+  .rel {
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .edge h3 {
+    margin: var(--space-2) 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+  .rationale {
+    font-size: var(--text-label);
+    line-height: var(--lh-body);
+    margin: var(--space-2) 0;
+    max-width: 72ch;
+    text-wrap: pretty;
+  }
+  .evidence-box {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border: 1px dashed #475569;
+  }
+  .evidence-label {
+    font-size: var(--text-meta);
+    color: #fbbf24;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .evidence-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .evidence-box li {
+    margin: 6px 0;
+    color: #cbd5e1;
+    font-size: var(--text-meta);
+    line-height: var(--lh-meta);
+  }
+  .link-row {
+    margin-top: var(--space-2);
+    font-size: var(--text-meta);
+  }
+  .link-row.above-sum { margin-top: 0; margin-bottom: var(--space-2); }
+  details.spec-fold { margin-top: var(--space-2); }
+  details.spec-fold > summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: var(--text-label);
+    padding: var(--space-2) 0;
+    min-height: 32px;
+  }
+  details.spec-fold > summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .empty {
+    color: var(--muted);
+    margin-top: var(--space-4);
+    font-size: var(--text-label);
+  }
+
+  .toolbar {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 0 0 var(--space-3);
+  }
+  .btn {
+    background: var(--line);
+    color: var(--text);
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: var(--text-meta);
+    font-family: inherit;
+    line-height: 1.35;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #475569; }
+  .btn:active { background: #3f4f63; }
+  .btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .btn.primary { background: #1d4ed8; }
+  .btn.primary:hover { background: #2563eb; }
+  .btn.primary:active { background: #1e40af; }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .home-section { margin-bottom: var(--space-5); }
+  .home-section h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-subhead);
+    font-weight: 650;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
+  }
+  .home-card {
+    padding: var(--space-3) var(--space-4);
+    background: var(--panel);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--consist); /* incumbent confidence language */
+    cursor: pointer;
+  }
+  .home-card:hover { background: #243447; }
+  .home-card:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .home-card .pair {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: var(--space-2) 0;
+  }
+  .home-card .meta { margin-top: var(--space-1); }
+  .home-card .hint {
+    font-size: var(--text-meta);
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: var(--lh-meta);
+    text-wrap: pretty;
+  }
+  .full-graph-link {
+    margin-top: var(--space-3);
+    font-size: var(--text-meta);
+  }
+  .full-graph-link a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .full-graph-link a:hover { color: var(--accent); }
+  .full-graph-link a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .today-empty {
+    width: min(440px, 100%);
+    text-align: center;
+  }
+  .today-empty h2 {
+    margin: 0 0 var(--space-3);
+  }
+  .today-empty p {
+    color: var(--muted);
+    font-size: var(--text-label);
+    line-height: var(--lh-body);
+    margin: 0 0 var(--space-3);
+    text-wrap: pretty;
+  }
+  .today-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-top: var(--space-5);
+  }
+  .today-empty #todayActionNote {
+    margin-top: var(--space-4);
+    min-height: 1.5em;
+  }
+  #appShell.today-unready main {
+    justify-content: center;
+    align-items: center;
+  }
+  #appShell.today-unready #listPane {
+    display: none;
+  }
+  #appShell.today-unready .detail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 800px) {
+    body { height: auto; overflow: auto; }
+    main { flex-direction: column; min-height: 0; }
+    .list-pane {
+      width: 100%;
+      max-height: 46vh;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .rail-col { flex-basis: 160px; width: 160px; }
+    .rail-legend .lg { display: flex; margin-right: 0; margin-bottom: 2px; }
+    .detail { padding: var(--space-4); }
+    header { padding: var(--space-3) var(--space-4); }
+    .start-title { font-size: clamp(3.25rem, 18vw, 5rem); }
+  }
+</style>
+</head>
+<body>
+<div class="start-screen" id="startScreen" role="main" aria-label="暗线">
+  <canvas id="startThreads" aria-hidden="true"></canvas>
+  <div class="start-inner">
+    <h1 class="start-title">暗线</h1>
+  </div>
+  <button type="button" class="start-enter" id="enterSnapshot">进入</button>
+</div>
+
+<div id="appShell" hidden>
+<header>
+  <div class="header-top">
+    <div>
+      <div class="brand-row">
+        <button type="button" class="brand-btn" id="brandHome" title="返回暗线起始页" aria-label="返回暗线起始页">暗线</button>
+        <span class="brand-mode" id="modeLabel">· Underline</span>
+        <button type="button" class="mode-link" id="switchMode" hidden>今日热榜</button>
+      </div>
+      <div class="subtitle" id="modeSubtitle">发现知乎热榜中的跨板块关联 · AI × 知识与探索</div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="summary-bar" id="summaryBar"></div>
+  <div class="cache-banner" id="cacheBanner"></div>
+  <div class="today-banner" id="todayBanner" hidden></div>
+  <div class="status-slot" id="statusSlot" data-role="search-or-quota"></div>
+</header>
+<main>
+  <div class="list-pane" id="listPane">
+    <div class="list-scroll" id="listScroll">
+      <div class="list-body" id="listBody">
+        <div class="list" id="list"></div>
+        <div class="rail-col" id="railCol">
+          <svg id="listRail" xmlns="http://www.w3.org/2000/svg" aria-label="暗线关联轨"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="rail-legend" id="railLegend">
+      <span class="lg lg-gold"><i></i>多源一致（黄金样例，加粗实线）</span>
+      <span class="lg lg-blue"><i></i>推测·跨板块（虚线）</span>
+      <span class="lg lg-gray"><i></i>推测·同板块（弱化）</span>
+      <span class="lg-note">未升为已证实</span>
+    </div>
+  </div>
+  <div class="detail" id="detail"></div>
+</main>
+</div>
+
+<script src="graph_data.js"></script>
+<script>
+const SNAPSHOT_GRAPH = window.UNDERLINE_GRAPH;
+let graph = SNAPSHOT_GRAPH;
+let expandSpeculative = false;
+let currentMode = 'start'; // start | snapshot | today
+let currentView = 'home'; // home | detail (within snapshot/today when data present)
+let currentDetailId = null;
+let railDrawScheduled = false;
+let todayGraph = null;
+let todayStatusNote = '';
+let todayHelperNote = '';
+let todayCanRefresh = null; // null unknown, true/false from helper
+let observersReady = false;
+
+const DOMAIN_ZH = {
+  tech: '科技',
+  finance: '金融',
+  ai: '人工智能',
+  crypto: '加密',
+  security: '安全',
+  society: '社会',
+  politics: '政治',
+  energy: '能源',
+  health: '健康',
+  legal: '法律',
+  entertainment: '娱乐',
+  auto: '汽车',
+  culture: '文化',
+  history: '历史',
+  sports: '体育',
+  lifestyle: '生活',
+  math: '数学'
+};
+
+const CONF_ZH = {
+  corroborated: '已证实',
+  consistent: '多源一致',
+  speculative: '推测'
+};
+
+const REL_ZH = {
+  same_underlying_event: '同一底层事件',
+  related_topic: '相关话题'
+};
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function linkedCount(id) {
+  return (graph.edges || []).filter(e => e.from === id || e.to === id).length;
+}
+
+function nodeById(id) {
+  return (graph.nodes || []).find(n => n.id === id);
+}
+
+function confLabel(c) {
+  return CONF_ZH[c] || c;
+}
+
+function relLabel(r) {
+  return REL_ZH[r] || r;
+}
+
+function formatSnapshotClock(iso) {
+  // Prefer wall-clock from +08:00 snapshot without inventing another timezone.
+  if (!iso) return '—';
+  const m = String(iso).match(/T(\d{2}:\d{2}:\d{2})/);
+  if (m) return m[1];
+  try {
+    const d = new Date(iso);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleTimeString('zh-CN', { hour12: false, timeZone: 'Asia/Shanghai' });
+    }
+  } catch (_) {}
+  return String(iso);
+}
+
+function formatSnapshotDate(iso) {
+  if (!iso) return '—';
+  const m = String(iso).match(/^(\d{4}-\d{2}-\d{2})/);
+  if (m) return m[1];
+  try {
+    const d = new Date(iso);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' });
+    }
+  } catch (_) {}
+  return String(iso);
+}
+
+function countByConfidence(edges) {
+  const counts = { corroborated: 0, consistent: 0, speculative: 0 };
+  for (const e of edges || []) {
+    if (Object.prototype.hasOwnProperty.call(counts, e.confidence)) counts[e.confidence]++;
+  }
+  return counts;
+}
+
+function confidenceSummary(edges) {
+  const counts = countByConfidence(edges);
+  const parts = [];
+  if (counts.corroborated) parts.push(`${counts.corroborated} 条已证实`);
+  if (counts.consistent) parts.push(`${counts.consistent} 条多源一致`);
+  if (counts.speculative) parts.push(`${counts.speculative} 条推测`);
+  const n = (edges || []).length;
+  if (!n) return '0 条暗线';
+  if (!parts.length) return `${n} 条暗线`;
+  return `${n} 条暗线（${parts.join('，')}）`;
+}
+
+/** One primary board from each side (excluding shared), for「横跨A与B」. */
+function spanDomainsForEdge(edge) {
+  const a = nodeById(edge.from);
+  const b = nodeById(edge.to);
+  if (!a || !b) return [];
+  const da = new Set(a.domains || []);
+  const db = new Set(b.domains || []);
+  const preferred = ['tech', 'finance', 'politics', 'energy', 'society', 'health', 'legal', 'ai', 'auto', 'entertainment'];
+  const pick = (set, other) => {
+    for (const d of preferred) {
+      if (set.has(d) && !other.has(d)) return d;
+    }
+    for (const d of set) {
+      if (!other.has(d)) return d;
+    }
+    return null;
+  };
+  const left = pick(da, db);
+  const right = pick(db, da);
+  const picked = [];
+  if (left) picked.push(left);
+  if (right && right !== left) picked.push(right);
+  return picked.map(d => DOMAIN_ZH[d] || d);
+}
+
+function buildTopSummary() {
+  const edges = graph.edges || [];
+  const counts = countByConfidence(edges);
+  const clock = formatSnapshotClock(graph.snapshot_at);
+  const firmParts = [];
+  if (counts.corroborated) firmParts.push(`${counts.corroborated} 条已证实`);
+  if (counts.consistent) firmParts.push(`${counts.consistent} 条多源一致`);
+
+  // Span phrase from firm (non-speculative) cross-domain edges, computed live.
+  const firmEdges = edges.filter(e => e.confidence !== 'speculative');
+  const spanSet = [];
+  for (const e of firmEdges) {
+    for (const label of spanDomainsForEdge(e)) {
+      if (!spanSet.includes(label)) spanSet.push(label);
+    }
+  }
+  let spanPhrase = '';
+  if (spanSet.length >= 2) {
+    spanPhrase = `，横跨${spanSet.slice(0, 2).join('与')}${spanSet.length > 2 ? '等' : ''}`;
+  } else if (spanSet.length === 1) {
+    spanPhrase = `，涉及${spanSet[0]}`;
+  }
+
+  let firmText;
+  if (!firmParts.length) {
+    firmText = '没有已证实或多源一致的暗线';
+  } else if (firmParts.length === 1) {
+    firmText = `有 ${firmParts[0]}的暗线${spanPhrase}`;
+  } else {
+    firmText = `有 ${firmParts.join('、')}的暗线${spanPhrase}`;
+  }
+
+  const specN = counts.speculative;
+  const specText = specN
+    ? `另有 ${specN} 条推测级关联默认折叠`
+    : '暂无推测级关联';
+
+  return `${clock} 快照中，${firmText}；${specText}。`;
+}
+
+function isFileProtocol() {
+  return location.protocol === 'file:';
+}
+
+function renderCacheBanner() {
+  const el = document.getElementById('cacheBanner');
+  if (currentMode !== 'snapshot') {
+    el.hidden = true;
+    el.textContent = '';
+    return;
+  }
+  el.hidden = false;
+  const date = formatSnapshotDate(graph.snapshot_at);
+  const clock = formatSnapshotClock(graph.snapshot_at);
+  el.textContent = `本页读取 ${date} ${clock}（北京时间）快照缓存，演示中不发任何请求。`;
+}
+
+function renderTodayBanner(text) {
+  const el = document.getElementById('todayBanner');
+  if (currentMode !== 'today') {
+    el.hidden = true;
+    el.textContent = '';
+    return;
+  }
+  if (!text) {
+    el.hidden = true;
+    el.textContent = '';
+    return;
+  }
+  el.hidden = false;
+  el.textContent = text;
+}
+
+function renderSummaryBar() {
+  const el = document.getElementById('summaryBar');
+  if (currentMode !== 'snapshot' || !graph) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = `<strong>摘要</strong>　${escapeHtml(buildTopSummary())}`;
+}
+
+function renderMeta() {
+  const el = document.getElementById('meta');
+  if (currentMode === 'snapshot' && graph) {
+    const nNodes = graph.node_count || (graph.nodes && graph.nodes.length) || 0;
+    el.textContent = `快照 ${graph.snapshot_at || '—'} · ${nNodes} 条 · ${confidenceSummary(graph.edges)}`;
+    return;
+  }
+  if (currentMode === 'today') {
+    if (todayGraph && Array.isArray(todayGraph.nodes)) {
+      const nNodes = todayGraph.node_count || todayGraph.nodes.length || 0;
+      el.textContent = `今日 ${todayGraph.snapshot_at || '—'} · ${nNodes} 条 · ${confidenceSummary(todayGraph.edges)}`;
+    } else {
+      el.textContent = '尚未获取';
+    }
+    return;
+  }
+  el.textContent = '';
+}
+
+/** Reserved UI for search failure / quota exhaustion. Never invent states. */
+function renderStatusSlot(extraInfo) {
+  const el = document.getElementById('statusSlot');
+  el.className = 'status-slot';
+  el.textContent = '';
+  if (extraInfo) {
+    el.classList.add('info');
+    el.textContent = extraInfo;
+    return;
+  }
+  if (currentMode !== 'snapshot' || !graph) return;
+  const status = (graph.ui_hints && graph.ui_hints.runtime_status) || null;
+  if (!status) return;
+  if (status === 'search_failed') {
+    el.classList.add('error');
+    el.textContent = '检索失败：当前无法补证，已保留本地缓存结果。';
+  } else if (status === 'quota_exhausted') {
+    el.classList.add('quota');
+    el.textContent = '额度耗尽：演示停留在缓存模式，不发起新请求。';
+  }
+}
+
+function edgeRailStyle(e) {
+  if (e.confidence === 'consistent' || e.is_golden_sample) {
+    return { stroke: '#eab308', width: 2.8, dash: '', opacity: 1, z: 3 };
+  }
+  if (e.cross_domain) {
+    return { stroke: '#60a5fa', width: 1.6, dash: '5 4', opacity: 0.92, z: 2 };
+  }
+  return { stroke: '#64748b', width: 1.25, dash: '3 4', opacity: 0.55, z: 1 };
+}
+
+function edgeShortLabel(e, a, b) {
+  const ra = a ? a.rank : '?';
+  const rb = b ? b.rank : '?';
+  const conf = confLabel(e.confidence);
+  return `#${ra}↔#${rb} · ${conf}`;
+}
+
+function scheduleDrawListRail() {
+  if (railDrawScheduled) return;
+  railDrawScheduled = true;
+  requestAnimationFrame(() => {
+    railDrawScheduled = false;
+    drawListRail();
+  });
+}
+
+function drawListRail() {
+  const svg = document.getElementById('listRail');
+  const list = document.getElementById('list');
+  const railCol = document.getElementById('railCol');
+  if (!svg || !list || !railCol || !graph) {
+    if (svg) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute('height', '1');
+    }
+    return;
+  }
+
+  const items = [...list.querySelectorAll('.item')];
+  const listH = Math.max(list.offsetHeight, 1);
+  const railW = Math.max(railCol.clientWidth || 220, 120);
+  svg.setAttribute('width', String(railW));
+  svg.setAttribute('height', String(listH));
+  svg.setAttribute('viewBox', `0 0 ${railW} ${listH}`);
+  svg.style.height = listH + 'px';
+
+  const yById = {};
+  for (const el of items) {
+    const id = el.dataset.id;
+    const y = el.offsetTop + el.offsetHeight / 2;
+    yById[id] = y;
+  }
+
+  const edges = [...(graph.edges || [])];
+  // Speculative first, gold last so consistent sits on top.
+  edges.sort((a, b) => {
+    const za = edgeRailStyle(a).z;
+    const zb = edgeRailStyle(b).z;
+    return za - zb;
+  });
+
+  const ns = 'http://www.w3.org/2000/svg';
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const pad = 10;
+  const maxBow = Math.max(48, railW - 36);
+
+  // Stagger labels so long-span midpoints (#4–#21 vs #7–#20) do not collide.
+  const labelNudge = new Map();
+  const sortedForLabel = [...edges].sort((a, b) => {
+    const ma = ((yById[a.from] || 0) + (yById[a.to] || 0)) / 2;
+    const mb = ((yById[b.from] || 0) + (yById[b.to] || 0)) / 2;
+    return ma - mb;
+  });
+  let lane = 0;
+  for (const e of sortedForLabel) {
+    labelNudge.set(e, (lane++ % 2 === 0) ? -10 : 12);
+  }
+
+  for (const e of edges) {
+    const y1 = yById[e.from];
+    const y2 = yById[e.to];
+    if (y1 == null || y2 == null) continue;
+
+    const style = edgeRailStyle(e);
+    const span = Math.abs(y2 - y1);
+    // Short spans stay close; longer spans (#7–#20, #4–#21) bow farther out.
+    const bow = Math.min(22 + span * 0.22, maxBow);
+    const x0 = pad;
+    const x1 = pad + bow;
+    const midY = (y1 + y2) / 2 + (labelNudge.get(e) || 0);
+
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', `M ${x0} ${y1} C ${x1} ${y1}, ${x1} ${y2}, ${x0} ${y2}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', style.stroke);
+    path.setAttribute('stroke-width', String(style.width));
+    path.setAttribute('stroke-opacity', String(style.opacity));
+    if (style.dash) path.setAttribute('stroke-dasharray', style.dash);
+    path.setAttribute('stroke-linecap', 'round');
+    svg.appendChild(path);
+
+    // Endpoint ticks (no titles — titles stay in the list).
+    for (const y of [y1, y2]) {
+      const tick = document.createElementNS(ns, 'circle');
+      tick.setAttribute('cx', String(x0));
+      tick.setAttribute('cy', String(y));
+      tick.setAttribute('r', e.is_golden_sample ? '3.2' : '2.4');
+      tick.setAttribute('fill', style.stroke);
+      tick.setAttribute('fill-opacity', String(style.opacity));
+      svg.appendChild(tick);
+    }
+
+    const a = nodeById(e.from);
+    const b = nodeById(e.to);
+    const label = edgeShortLabel(e, a, b);
+    // Keep the label inside the rail: short bows put text to the right of the curve;
+    // long bows sit near the apex, clamped so they don't overflow either edge.
+    const text = document.createElementNS(ns, 'text');
+    const fontSize = railW < 180 ? 9.5 : 10.5;
+    const approxW = Math.max(36, label.length * (fontSize * 0.62));
+    const half = approxW / 2;
+    const labelX = Math.min(Math.max(x1, half + 6), railW - half - 6);
+    text.setAttribute('x', String(labelX));
+    text.setAttribute('y', String(midY));
+    text.setAttribute('fill', style.stroke);
+    text.setAttribute('fill-opacity', String(Math.min(1, style.opacity + 0.08)));
+    text.setAttribute('font-size', String(fontSize));
+    text.setAttribute('font-family', '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif');
+    text.setAttribute('dominant-baseline', 'middle');
+    text.setAttribute('text-anchor', 'middle');
+    text.textContent = label;
+    svg.appendChild(text);
+  }
+}
+
+function clearListAndRail() {
+  const list = document.getElementById('list');
+  if (list) list.innerHTML = '';
+  const svg = document.getElementById('listRail');
+  if (svg) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('height', '1');
+    svg.style.height = '1px';
+  }
+}
+
+function renderList() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  if (!graph || !Array.isArray(graph.nodes)) {
+    scheduleDrawListRail();
+    return;
+  }
+  const nodes = [...graph.nodes].sort((a, b) => (a.rank || 0) - (b.rank || 0));
+  nodes.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.dataset.id = n.id;
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    div.setAttribute('aria-label', `热榜第 ${n.rank}：${n.title}`);
+    const nLink = linkedCount(n.id);
+    div.innerHTML = `<span class="rank">${escapeHtml(n.rank)}</span>
+      <div class="item-title">${escapeHtml(n.title)}${nLink ? `<div class="mark">暗线 ${nLink}</div>` : ''}</div>`;
+    const openItem = () => showDetail(n.id, div);
+    div.onclick = openItem;
+    div.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        openItem();
+      }
+    });
+    list.appendChild(div);
+  });
+  scheduleDrawListRail();
+}
+
+function otherNode(edge, id) {
+  const oid = edge.from === id ? edge.to : edge.from;
+  return (graph.nodes || []).find(n => n.id === oid);
+}
+
+function shortTitle(title, n = 28) {
+  const t = String(title || '');
+  return t.length > n ? t.slice(0, n) + '…' : t;
+}
+
+
+function formatEvidenceItem(q) {
+  const s = String(q || '');
+  const urlRe = /(https?:\/\/[^\s|<]+)/g;
+  let html = '';
+  let last = 0;
+  let m;
+  while ((m = urlRe.exec(s))) {
+    html += escapeHtml(s.slice(last, m.index));
+    let url = m[1];
+    // trim trailing punctuation that is not part of the URL
+    url = url.replace(/[),.;]+$/,'');
+    html += `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(url)}</a>`;
+    last = m.index + m[1].length;
+    if (url.length < m[1].length) {
+      last = m.index + url.length;
+    }
+  }
+  html += escapeHtml(s.slice(last));
+  return `<li>${html}</li>`;
+}
+
+function edgeCard(e, currentId) {
+  const other = otherNode(e, currentId);
+  const quotes = (e.evidence || []).map(q => formatEvidenceItem(q)).join('');
+  const note = e.evidence_note || (graph.ui_hints && graph.ui_hints.evidence_label) || '已用搜索补证；详见各边 evidence_note';
+  return `<div class="edge conf-${escapeHtml(e.confidence)}">
+    <div>
+      <span class="badge ${escapeHtml(e.confidence)}">${escapeHtml(confLabel(e.confidence))}</span>
+      <span class="rel">${escapeHtml(relLabel(e.relation))}${e.is_golden_sample ? ' · 黄金样例' : ''}${e.cross_domain ? ' · 跨域' : ''}</span>
+    </div>
+    <h3>↔ ${escapeHtml(other ? other.title : (e.from === currentId ? e.to : e.from))}</h3>
+    <div class="rationale">${escapeHtml(e.rationale)}</div>
+    <div class="evidence-box">
+      <div class="evidence-label">${escapeHtml(note)}</div>
+      <ul>${quotes || '<li>（无引用）</li>'}</ul>
+    </div>
+    ${other && other.url ? `<div class="link-row"><a href="${escapeHtml(other.url)}" target="_blank" rel="noopener">打开关联问题</a></div>` : ''}
+  </div>`;
+}
+
+function showGoldenHome() {
+  currentView = 'home';
+  currentDetailId = null;
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('active'));
+
+  const golden = (graph.edges || []).filter(e => e.is_golden_sample);
+  const detail = document.getElementById('detail');
+  let html = `<div class="home-section">
+      <h2>黄金样例</h2>`;
+
+  if (!golden.length) {
+    html += `<p class="empty">本快照暂无黄金样例。</p>`;
+  } else {
+    golden.forEach(e => {
+      const a = nodeById(e.from);
+      const b = nodeById(e.to);
+      const span = spanDomainsForEdge(e);
+      const spanText = span.length >= 2 ? `横跨${span.slice(0, 2).join('与')}` : (span[0] ? `涉及${span[0]}` : '跨域关联');
+      html += `<div class="home-card" data-golden-from="${escapeHtml(e.from)}" data-golden-to="${escapeHtml(e.to)}">
+        <div>
+          <span class="badge ${escapeHtml(e.confidence)}">${escapeHtml(confLabel(e.confidence))}</span>
+          <span class="rel">${escapeHtml(relLabel(e.relation))} · 黄金样例${e.cross_domain ? ' · 跨域' : ''}</span>
+        </div>
+        <div class="pair">#${escapeHtml(a ? a.rank : '?')} ${escapeHtml(shortTitle(a && a.title, 36))}
+          <br>↔ #${escapeHtml(b ? b.rank : '?')} ${escapeHtml(shortTitle(b && b.title, 36))}</div>
+        <div class="meta">${escapeHtml(spanText)} · 点击查看证据与详情</div>
+        <div class="hint">${escapeHtml(shortTitle(e.rationale, 96))}</div>
+      </div>`;
+    });
+  }
+  html += `</div>
+    <div class="home-section">
+      <p class="meta">推测级关联在条目详情中默认折叠；左侧列表旁的关联轨标出全部 4 条暗线，点击任意热榜条目可进入证据面板。</p>
+      <p class="full-graph-link"><a href="assets/relation-graph.svg" target="_blank" rel="noopener">打开完整关联图</a></p>
+    </div>`;
+
+  detail.innerHTML = html;
+
+  detail.querySelectorAll('.home-card').forEach(card => {
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    const openCard = () => {
+      const fromId = card.getAttribute('data-golden-from');
+      const listEl = document.querySelector(`.item[data-id="${CSS.escape(fromId)}"]`);
+      showDetail(fromId, listEl);
+    };
+    card.onclick = openCard;
+    card.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        openCard();
+      }
+    });
+  });
+}
+
+function showDetail(id, listEl) {
+  currentView = 'detail';
+  currentDetailId = id;
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('active'));
+  if (listEl) listEl.classList.add('active');
+  else {
+    const found = document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
+    if (found) found.classList.add('active');
+  }
+  const node = (graph.nodes || []).find(n => n.id === id);
+  if (!node) return;
+
+  const related = (graph.edges || []).filter(e => e.from === id || e.to === id);
+  const domains = (node.domains || []).map(d => `<span class="chip">${escapeHtml(DOMAIN_ZH[d] || d)}</span>`).join('');
+  let html = `<div class="toolbar">
+      <button class="btn primary" id="backHome">← 回到主页</button>
+      <button class="btn" id="toggleSpec">${expandSpeculative ? '收起推测暗线' : '展开推测暗线'}</button>
+      <span class="meta">当前条目关联：${related.length}</span>
+    </div>
+    <h2><span class="rank">#${escapeHtml(node.rank)}</span> ${escapeHtml(node.title)}</h2>
+    <div class="domains">${domains}</div>
+    ${node.url ? `<div class="link-row above-sum"><a href="${escapeHtml(node.url)}" target="_blank" rel="noopener">打开知乎问题</a></div>` : ''}
+    <div class="sum">${escapeHtml(node.summary || '（无摘要）')}</div>`;
+
+  if (related.length === 0) {
+    html += `<p class="empty">暂未发现暗线关联（空状态）。</p>`;
+  } else {
+    const speculative = related.filter(e => e.confidence === 'speculative');
+    const firm = related.filter(e => e.confidence !== 'speculative');
+    firm.forEach(e => { html += edgeCard(e, id); });
+    if (speculative.length) {
+      if (expandSpeculative) {
+        speculative.forEach(e => { html += edgeCard(e, id); });
+      } else {
+        html += `<details class="spec-fold" id="specFold"><summary>已折叠 ${speculative.length} 条推测暗线假设（点击展开）</summary></details>`;
+      }
+    }
+  }
+
+  const detail = document.getElementById('detail');
+  detail.innerHTML = html;
+  const back = document.getElementById('backHome');
+  if (back) back.onclick = () => showGoldenHome();
+  const btn = document.getElementById('toggleSpec');
+  if (btn) btn.onclick = () => { expandSpeculative = !expandSpeculative; showDetail(id, listEl); };
+  const fold = document.getElementById('specFold');
+  if (fold) {
+    fold.addEventListener('toggle', () => {
+      if (fold.open) {
+        expandSpeculative = true;
+        showDetail(id, listEl);
+      }
+    });
+  }
+}
+
+function setTodayUnready(on) {
+  document.getElementById('appShell').classList.toggle('today-unready', !!on);
+}
+
+function showTodayEmpty() {
+  clearListAndRail();
+  setTodayUnready(true);
+  const detail = document.getElementById('detail');
+  const openHint = isFileProtocol()
+    ? '当前是直接打开的文件页，无法在线获取。请在页面所在目录运行 python server.py，再用浏览器打开提示的本地地址（不要用 file://）。'
+    : '';
+  const helperHint = (!isFileProtocol() && todayHelperNote)
+    ? todayHelperNote
+    : '';
+  detail.innerHTML = `<div class="today-empty">
+    <h2>今日热榜尚未获取</h2>
+    <p>还没有今天的热榜数据。获取后会与本次快照分开保存。</p>
+    ${openHint ? `<p>${escapeHtml(openHint)}</p>` : ''}
+    ${helperHint ? `<p>${escapeHtml(helperHint)}</p>` : ''}
+    <div class="today-actions">
+      <button type="button" class="btn primary" id="btnRefreshToday">获取今日热榜</button>
+      <button type="button" class="btn" id="btnBackStart">返回起始页</button>
+    </div>
+    <p class="meta" id="todayActionNote"></p>
+  </div>`;
+  const refresh = document.getElementById('btnRefreshToday');
+  if (refresh) {
+    refresh.disabled = isFileProtocol() || todayCanRefresh === false;
+    refresh.onclick = () => requestTodayRefresh();
+  }
+  const back = document.getElementById('btnBackStart');
+  if (back) back.onclick = () => showStartScreen();
+}
+
+async function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve(true);
+    s.onerror = () => reject(new Error('script_missing'));
+    document.head.appendChild(s);
+  });
+}
+
+async function probeTodayGraph() {
+  todayGraph = null;
+  todayStatusNote = '';
+  todayHelperNote = '';
+  todayCanRefresh = null;
+
+  // Prefer helper API when not file://
+  if (!isFileProtocol()) {
+    try {
+      const st = await fetch('/api/today/status', { method: 'GET' });
+      if (st.ok) {
+        const body = await st.json();
+        if (typeof body.can_refresh === 'boolean') todayCanRefresh = body.can_refresh;
+        if (body.refresh_message) todayHelperNote = body.refresh_message;
+        else if (body.message) todayHelperNote = body.message;
+        if (body && body.available && body.graph) {
+          todayGraph = body.graph;
+          if (body.source_mode === 'fixture') {
+            todayStatusNote = '已加载本地夹具数据（不是实时热榜）。';
+          } else {
+            todayStatusNote = '已加载今天的热榜。';
+          }
+          return { ok: true, source: 'api-status' };
+        }
+        if (body && body.available === false) {
+          todayStatusNote = body.message || '还没有今天的热榜。';
+        }
+      }
+    } catch (_) {
+      todayStatusNote = '本地服务还没开，或暂时连不上。';
+      todayCanRefresh = false;
+      todayHelperNote = '请先运行本地助手 python server.py，再用浏览器打开它给出的地址。';
+    }
+
+    try {
+      const g = await fetch('/api/today/graph', { method: 'GET' });
+      if (g.ok) {
+        const body = await g.json();
+        if (body && Array.isArray(body.nodes)) {
+          todayGraph = body;
+          todayStatusNote = '已加载今天的热榜。';
+          return { ok: true, source: 'api-graph' };
+        }
+      }
+    } catch (_) {
+      /* keep prior note */
+    }
+  }
+
+  // Optional separate today file — never the contest graph_data.js
+  if (window.UNDERLINE_GRAPH_TODAY && Array.isArray(window.UNDERLINE_GRAPH_TODAY.nodes)) {
+    todayGraph = window.UNDERLINE_GRAPH_TODAY;
+    todayStatusNote = '已加载今天的热榜。';
+    return { ok: true, source: 'global' };
+  }
+
+  try {
+    await loadScriptOnce('assets/graph_data_today.js');
+    if (window.UNDERLINE_GRAPH_TODAY && Array.isArray(window.UNDERLINE_GRAPH_TODAY.nodes)) {
+      todayGraph = window.UNDERLINE_GRAPH_TODAY;
+      todayStatusNote = '已加载今天的热榜。';
+      return { ok: true, source: 'script' };
+    }
+  } catch (_) {
+    if (!todayStatusNote) {
+      todayStatusNote = isFileProtocol()
+        ? '还没有今天的热榜数据。请先用本地服务打开这个页面。'
+        : '还没有今天的热榜数据。';
+    }
+  }
+
+  return { ok: false, source: null };
+}
+
+async function requestTodayRefresh() {
+  const note = document.getElementById('todayActionNote');
+  const setNote = (t) => { if (note) note.textContent = t; };
+
+  if (isFileProtocol()) {
+    setNote('请先用本地助手打开这个页面，再获取今日热榜。在页面所在目录运行：python server.py，然后访问 http://127.0.0.1:8765/');
+    return;
+  }
+
+  setNote('正在获取今日热榜…');
+  const btn = document.getElementById('btnRefreshToday');
+  const btn2 = document.getElementById('btnRefreshTodayAgain');
+  if (btn) btn.disabled = true;
+  if (btn2) btn2.disabled = true;
+  try {
+    const res = await fetch('/api/today/refresh', { method: 'POST' });
+    let body = null;
+    try { body = await res.json(); } catch (_) {}
+    if (!res.ok || (body && body.ok === false)) {
+      const raw = (body && (body.message || body.error)) || '';
+      const msg = raw || '现在还不能拉取今日热榜。这次不会改动本次快照。';
+      setNote(msg);
+      todayStatusNote = msg;
+      if (btn) btn.disabled = false;
+      if (btn2) btn2.disabled = false;
+      return;
+    }
+    if (body && body.graph && Array.isArray(body.graph.nodes)) {
+      todayGraph = body.graph;
+      window.UNDERLINE_GRAPH_TODAY = todayGraph;
+      if (body.source === 'fixture') {
+        todayStatusNote = '已用本地夹具生成关联图（不是实时热榜）。结果与本次快照分开保存。';
+      } else {
+        todayStatusNote = '已获取今日热榜并完成分析。结果与本次快照分开保存。';
+      }
+      enterTodayMode(true);
+      return;
+    }
+    setNote((body && body.message) || '已经连上本地服务，但还没有今天的热榜数据。');
+    if (btn) btn.disabled = false;
+    if (btn2) btn2.disabled = false;
+  } catch (err) {
+    setNote('本地服务还没开，或暂时连不上。请在页面所在目录运行 python server.py 后再试。');
+    if (btn) btn.disabled = false;
+    if (btn2) btn2.disabled = false;
+  }
+}
+
+function ensureObservers() {
+  if (observersReady) return;
+  observersReady = true;
+  window.addEventListener('resize', scheduleDrawListRail);
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => scheduleDrawListRail());
+    const list = document.getElementById('list');
+    const railCol = document.getElementById('railCol');
+    if (list) ro.observe(list);
+    if (railCol) ro.observe(railCol);
+  }
+}
+
+
+const startAnim = (() => {
+  let raf = 0, canvas, ctx, w = 0, h = 0, threads = [], junctions = [], reduced = false, ro = null;
+
+  function along(pts, u) {
+    if (!pts.length) return { x: 0, y: 0 };
+    if (pts.length === 1) return { x: pts[0].x, y: pts[0].y };
+    const lens = [];
+    let total = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const L = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+      lens.push(L);
+      total += L;
+    }
+    let d = ((u % 1) + 1) % 1 * (total || 1);
+    for (let i = 0; i < lens.length; i++) {
+      if (d <= lens[i] || i === lens.length - 1) {
+        const s = lens[i] ? d / lens[i] : 0;
+        return {
+          x: pts[i].x + (pts[i + 1].x - pts[i].x) * s,
+          y: pts[i].y + (pts[i + 1].y - pts[i].y) * s
+        };
+      }
+      d -= lens[i];
+    }
+    return { x: pts[pts.length - 1].x, y: pts[pts.length - 1].y };
+  }
+
+  function titleAnchor() {
+    const el = document.querySelector('#startScreen .start-title');
+    if (!el || !canvas) return null;
+    const cr = canvas.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return {
+      midY: r.top - cr.top + r.height * 0.62,
+      midX: r.left - cr.left + r.width / 2
+    };
+  }
+
+  function makeThreads() {
+    const anchor = titleAnchor();
+    const midY = anchor ? anchor.midY : h * 0.46;
+    const midX = anchor ? anchor.midX : w * 0.5;
+    const J = {
+      a: { x: midX - w * 0.30, y: midY - h * 0.24 },
+      b: { x: midX + w * 0.28, y: midY - h * 0.20 },
+      c: { x: midX - w * 0.26, y: midY + h * 0.22 },
+      d: { x: midX + w * 0.30, y: midY + h * 0.26 },
+      e: { x: midX - w * 0.42, y: midY - 4 },
+      f: { x: midX + w * 0.44, y: midY + 2 },
+      g: { x: midX - w * 0.06, y: midY - h * 0.36 },
+      hpt: { x: midX + w * 0.08, y: midY + h * 0.38 },
+      i: { x: w * 0.08, y: h * 0.14 },
+      j: { x: w * 0.92, y: h * 0.18 },
+      k: { x: w * 0.10, y: h * 0.82 },
+      l: { x: w * 0.90, y: h * 0.84 },
+      m: { x: w * 0.20, y: h * 0.50 },
+      n: { x: w * 0.80, y: h * 0.48 },
+      o: { x: w * 0.36, y: h * 0.12 },
+      p: { x: w * 0.62, y: h * 0.88 },
+      goldL: { x: -w * 0.06, y: midY },
+      goldR: { x: w * 1.06, y: midY },
+      goldM: { x: midX, y: midY }
+    };
+    junctions = [J.a, J.b, J.c, J.d, J.e, J.f, J.g, J.hpt, J.i, J.j, J.k, J.l, J.m, J.n, J.o, J.p];
+
+    function T(keys, width, alpha, gold) {
+      return { points: keys.map(k => J[k]), width, alpha, gold: !!gold };
+    }
+
+    threads = [
+      T(['goldL', 'goldM', 'goldR'], 1.35, 0, true),
+      T(['i', 'a', 'goldM', 'd', 'l'], 0.8, 0.17),
+      T(['j', 'b', 'goldM', 'c', 'k'], 0.8, 0.16),
+      T(['o', 'g', 'goldM', 'hpt', 'p'], 0.75, 0.15),
+      T(['k', 'm', 'goldM', 'n', 'j'], 0.75, 0.15),
+      T(['i', 'e', 'c', 'hpt'], 0.7, 0.14),
+      T(['g', 'b', 'f', 'l'], 0.7, 0.14),
+      T(['o', 'b', 'n', 'l'], 0.65, 0.12),
+      T(['i', 'm', 'c', 'p'], 0.65, 0.12),
+      T(['e', 'a', 'g'], 0.65, 0.13),
+      T(['f', 'd', 'hpt'], 0.65, 0.13),
+      T(['a', 'n', 'd'], 0.7, 0.14),
+      T(['b', 'm', 'c'], 0.7, 0.14),
+      T(['k', 'hpt', 'l'], 0.6, 0.11),
+      T(['i', 'g', 'j'], 0.6, 0.11),
+      T(['e', 'm', 'hpt'], 0.65, 0.12),
+      T(['g', 'n', 'f'], 0.65, 0.12)
+    ];
+
+  }
+
+  function strokeThread(th, t) {
+    const pts = th.points;
+    if (!pts || pts.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const breathe = reduced || th.gold ? 0 : Math.sin(t * 0.18 + i + (th.alpha || 0) * 10) * 7;
+      const bulge = (th.gold ? 2 : 14 + breathe);
+      const cx = mx - (dy / len) * bulge;
+      const cy = my + (dx / len) * bulge;
+      ctx.quadraticCurveTo(cx, cy, b.x, b.y);
+    }
+    if (th.gold) {
+      ctx.strokeStyle = 'rgba(234, 179, 8, 0.42)';
+    } else {
+      ctx.strokeStyle = `rgba(154, 168, 184, ${th.alpha})`;
+    }
+    ctx.lineWidth = th.width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+
+
+  function draw(now) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    const t = now * 0.001;
+    const dim = threads.filter(th => !th.gold);
+    const gold = threads.filter(th => th.gold);
+    dim.forEach(th => strokeThread(th, t));
+    gold.forEach(th => strokeThread(th, t));
+
+    for (const pt of junctions) {
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(176, 188, 200, 0.42)';
+      ctx.fill();
+    }
+
+    const goldTh = gold[0];
+    if (goldTh) {
+      const u = reduced ? 0.5 : ((0.5 + t * 0.06) % 1);
+      const p = along(goldTh.points, u);
+      const prev = along(goldTh.points, (u - 0.03 + 1) % 1);
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 32);
+      glow.addColorStop(0, 'rgba(234, 179, 8, 0.9)');
+      glow.addColorStop(0.28, 'rgba(234, 179, 8, 0.28)');
+      glow.addColorStop(1, 'rgba(234, 179, 8, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 32, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = 'rgba(243, 239, 230, 0.85)';
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    if (!reduced) raf = requestAnimationFrame(draw);
+  }
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    w = Math.max(1, r.width);
+    h = Math.max(1, r.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    makeThreads();
+    if (reduced) draw(0);
+  }
+
+  function start() {
+    canvas = document.getElementById('startThreads');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    stop();
+    resize();
+    if (!reduced) raf = requestAnimationFrame(draw);
+    if (typeof ResizeObserver !== 'undefined' && !ro) {
+      ro = new ResizeObserver(() => resize());
+      ro.observe(canvas);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+  }
+
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  return { start, stop };
+})();
+
+function updateModeSwitch() {
+  const btn = document.getElementById('switchMode');
+  if (!btn) return;
+  if (currentMode === 'snapshot') {
+    btn.hidden = false;
+    btn.textContent = '今日热榜';
+    btn.onclick = () => enterTodayMode(false);
+  } else if (currentMode === 'today') {
+    btn.hidden = false;
+    btn.textContent = '本次快照';
+    btn.onclick = () => enterSnapshotMode();
+  } else {
+    btn.hidden = true;
+    btn.onclick = null;
+  }
+}
+
+function showStartScreen() {
+  currentMode = 'start';
+  currentView = 'home';
+  currentDetailId = null;
+  graph = SNAPSHOT_GRAPH;
+  setTodayUnready(false);
+  document.getElementById('startScreen').hidden = false;
+  document.getElementById('appShell').hidden = true;
+  updateModeSwitch();
+  startAnim.start();
+}
+
+function enterSnapshotMode() {
+  if (!SNAPSHOT_GRAPH || !Array.isArray(SNAPSHOT_GRAPH.edges) || !Array.isArray(SNAPSHOT_GRAPH.nodes)) {
+    document.getElementById('startScreen').hidden = true;
+    document.getElementById('appShell').hidden = false;
+    document.getElementById('detail').innerHTML = '<p class="empty">未能加载 graph_data.js。请确认与 index.html 同目录。</p>';
+    return;
+  }
+  currentMode = 'snapshot';
+  graph = SNAPSHOT_GRAPH;
+  expandSpeculative = false;
+  setTodayUnready(false);
+  startAnim.stop();
+  document.getElementById('startScreen').hidden = true;
+  document.getElementById('appShell').hidden = false;
+  document.getElementById('modeLabel').textContent = '· 本次快照';
+  document.getElementById('modeSubtitle').textContent = '发现知乎热榜中的跨板块关联 · AI × 知识与探索';
+  document.getElementById('railLegend').hidden = false;
+  renderMeta();
+  renderCacheBanner();
+  renderTodayBanner('');
+  renderSummaryBar();
+  renderStatusSlot();
+  renderList();
+  showGoldenHome();
+  ensureObservers();
+  updateModeSwitch();
+}
+
+async function enterTodayMode(skipProbe) {
+  currentMode = 'today';
+  expandSpeculative = false;
+  startAnim.stop();
+  document.getElementById('startScreen').hidden = true;
+  document.getElementById('appShell').hidden = false;
+  document.getElementById('modeLabel').textContent = '· 今日热榜';
+  document.getElementById('modeSubtitle').textContent = '获取今天的热榜并分析关联，结果与本次快照分开保存';
+  document.getElementById('summaryBar').hidden = true;
+  document.getElementById('summaryBar').innerHTML = '';
+  document.getElementById('cacheBanner').hidden = true;
+  document.getElementById('cacheBanner').textContent = '';
+
+  if (!skipProbe) {
+    await probeTodayGraph();
+  }
+
+  if (todayGraph && Array.isArray(todayGraph.nodes)) {
+    graph = todayGraph;
+    setTodayUnready(false);
+    document.getElementById('railLegend').hidden = false;
+    renderMeta();
+    renderTodayBanner(todayStatusNote || '正在查看今天的热榜。结果与本次快照分开保存。');
+    // Re-fetch control (explicit click only; never auto)
+    const banner = document.getElementById('todayBanner');
+    if (banner && !isFileProtocol()) {
+      const wrap = document.createElement('div');
+      wrap.style.marginTop = '8px';
+      const again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'btn';
+      again.id = 'btnRefreshTodayAgain';
+      again.textContent = '重新获取今日热榜';
+      again.onclick = () => requestTodayRefresh();
+      wrap.appendChild(again);
+      banner.appendChild(wrap);
+    }
+    renderStatusSlot();
+    renderList();
+    showGoldenHome();
+  } else {
+    graph = { nodes: [], edges: [], snapshot_at: null };
+    setTodayUnready(true);
+    document.getElementById('railLegend').hidden = true;
+    renderMeta();
+    renderTodayBanner('');
+    renderStatusSlot();
+    showTodayEmpty();
+  }
+  ensureObservers();
+  updateModeSwitch();
+}
+
+function boot() {
+  document.getElementById('enterSnapshot').onclick = () => enterSnapshotMode();
+  document.getElementById('brandHome').onclick = () => showStartScreen();
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'today') enterTodayMode(false);
+  else if (mode === 'snapshot') enterSnapshotMode();
+  else showStartScreen();
+}
+
+boot();
+</script>
+</body>
+</html>

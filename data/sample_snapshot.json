@@ -1,0 +1,46 @@
+{
+  "snapshot_at": "2026-12-05T08:00:00Z",
+  "source": "hot",
+  "items": [
+    {
+      "id": "q1",
+      "rank": 1,
+      "title": "谷歌宣布 Chrome 2027 年 3 月起不再信任 P-256 CA 证书",
+      "summary": "谷歌突然宣布淘汰 P-256 CA 证书，只留三个多月迁移期",
+      "url": "https://www.zhihu.com/question/2112199119024427845",
+      "entities": []
+    },
+    {
+      "id": "q2",
+      "rank": 2,
+      "title": "比特币跌破 43000 美元，日内跌超 16%",
+      "summary": "持仓者问还会不会继续跌",
+      "url": "https://www.zhihu.com/question/2112448347923669233",
+      "entities": []
+    },
+    {
+      "id": "q3",
+      "rank": 3,
+      "title": "DeepSeek 划出停止开源的硬门槛",
+      "summary": "模型进 L2 及以上档位可能扣留不开源",
+      "url": "https://www.zhihu.com/question/2112152076054688842",
+      "entities": []
+    },
+    {
+      "id": "q4",
+      "rank": 4,
+      "title": "闲鱼交易数据进了个税 APP",
+      "summary": "用户担心自动产生税款和滞纳金",
+      "url": "https://www.zhihu.com/question/2112189018922403135",
+      "entities": []
+    },
+    {
+      "id": "q5",
+      "rank": 5,
+      "title": "小林制药红曲保健品致死，跨境消费者被排除赔偿名单",
+      "summary": "代购渠道买的人维权路径缺失",
+      "url": "https://www.zhihu.com/question/2112275417541501345",
+      "entities": []
+    }
+  ]
+}

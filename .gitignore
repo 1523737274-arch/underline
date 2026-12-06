@@ -1,0 +1,23 @@
+# 密钥与本地环境
+.env
+.env.*
+*.pem
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 本地今日热榜产物（竞赛快照在 /data，不要把活拉结果提交上来）
+web/data/today/*
+!web/data/today/README.txt
+!web/data/today/fixtures/
+web/assets/graph_data_today.js
+
+# 临时与备份
+tmp/
+*.bak
+*.bak-*
+
+# 发布/上传残留（禁止入库）
+*deploy-recovery*
+*uploader-venv*

@@ -1,0 +1,1483 @@
+{
+  "snapshot_at": "2026-12-05T16:53:59+08:00",
+  "generated_at": "2026-12-05T17:07:05+08:00",
+  "source": "local tagging from snapshot titles/summaries/urls only",
+  "item_count": 30,
+  "items": [
+    {
+      "id": "2112152076054688842",
+      "rank": 1,
+      "title": "DeepSeek 明确高危领域达标模型无充足安全缓冲证据将停止开源，落地难点有哪些？",
+      "url": "https://www.zhihu.com/question/2112152076054688842",
+      "summary": "厉害了DeepSeek。 一直在引领标准。 省流：开源 AI 领头羊 DeepSeek 首次公开划出“不再开源”的硬门槛，明确未来模型只要在任一高危领域追平或超过全球领先闭源模型，又拿不出充足的安全缓冲证据，就会被扣留，停止开源。 快科技12月4日消息， DeepSeek近日在官网披露《DeepSeek AI系统性风险管理政策摘要》，明确了模型上线和开放权重的条件。 其中一条关系到开源：所有模型一旦进入L2及以上档位，公开权重就必须获得DeepSeek…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "DeepSeek"
+        },
+        {
+          "type": "product",
+          "name": "DeepSeek AI系统性风险管理政策摘要"
+        },
+        {
+          "type": "event",
+          "name": "DeepSeek停止开源门槛公布"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "DeepSeek"
+        ],
+        "products": [
+          "DeepSeek AI系统性风险管理政策摘要"
+        ],
+        "events": [
+          "DeepSeek停止开源门槛公布"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "12月4日",
+        "近日"
+      ],
+      "domains": [
+        "ai",
+        "tech"
+      ],
+      "notes": "开源AI安全门槛与权重公开条件；摘要较完整。"
+    },
+    {
+      "id": "2112311755045070718",
+      "rank": 2,
+      "title": "怎样看待腾讯向员工致歉，取消对外部模型额度比例限制，承认前期调研不充分？",
+      "url": "https://www.zhihu.com/question/2112311755045070718",
+      "summary": "IT之家 12 月 4 日消息，据新浪科技报道，今日，腾讯在乐问发帖表示，取消此前 Token 额度试点的通知，宣布从 12 月 7 日起取消对外部模型额度比例的限制。此前，腾讯发送通知称，从 2027 年 1 月 1 日开始，所有员工默认使用 Hy4 模型，如果需要使用外部模型，需要额外申请外部模型额度。 IT之家附通知原文： 各位同事，大家好： 上周四我们和大家聊了，Token 额度试点方案，一周以来，同学们在乐问上，在企微里带着自己的真实…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "腾讯"
+        },
+        {
+          "type": "product",
+          "name": "Hy4"
+        },
+        {
+          "type": "product",
+          "name": "Token额度试点"
+        },
+        {
+          "type": "product",
+          "name": "乐问"
+        },
+        {
+          "type": "event",
+          "name": "腾讯取消外部模型额度比例限制"
+        },
+        {
+          "type": "event",
+          "name": "腾讯向员工致歉"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "腾讯"
+        ],
+        "products": [
+          "Hy4",
+          "Token额度试点",
+          "乐问"
+        ],
+        "events": [
+          "腾讯取消外部模型额度比例限制",
+          "腾讯向员工致歉"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "12月4日",
+        "12月7日起",
+        "2027年1月1日"
+      ],
+      "domains": [
+        "ai",
+        "tech",
+        "society"
+      ],
+      "notes": "企业内部AI模型用量政策回撤；同周AI治理话题。"
+    },
+    {
+      "id": "2112275417541501345",
+      "rank": 3,
+      "title": "小林制药保健品致数百人死亡、上千人肾损伤，暴露出哪些问题？跨境消费者被排除出赔偿名单，还能成功维权吗？",
+      "url": "https://www.zhihu.com/question/2112275417541501345",
+      "summary": "据新华社、中新网、央广网报道，日本小林制药含红曲成分保健品风波后续研究公布：涉事产品因红曲原料被青霉菌污染，产生软毛青霉酸，造成使用者肾小管损伤，不少人患上范可尼综合征，事件已出现死亡病例。大阪大学团队跟踪受损患者发现，初诊一年半之后，仅约三成人群肾功能基本恢复，多数人的肾脏损伤难以逆转；截至2026年11月29日，相关就医人数已经超过3400人。这起风波最早在2024年3月曝光，涉事企业随后启动大规模产品召回…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "小林制药"
+        },
+        {
+          "type": "org",
+          "name": "大阪大学"
+        },
+        {
+          "type": "product",
+          "name": "红曲成分保健品"
+        },
+        {
+          "type": "product",
+          "name": "软毛青霉酸"
+        },
+        {
+          "type": "event",
+          "name": "小林制药红曲保健品肾损伤事件"
+        },
+        {
+          "type": "event",
+          "name": "产品召回"
+        },
+        {
+          "type": "place",
+          "name": "日本"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "小林制药",
+          "大阪大学"
+        ],
+        "products": [
+          "红曲成分保健品",
+          "软毛青霉酸"
+        ],
+        "events": [
+          "小林制药红曲保健品肾损伤事件",
+          "产品召回"
+        ],
+        "people": [],
+        "places": [
+          "日本"
+        ]
+      },
+      "time_cues": [
+        "2024年3月曝光",
+        "截至2026年11月29日",
+        "初诊一年半之后"
+      ],
+      "domains": [
+        "health",
+        "legal",
+        "society"
+      ],
+      "notes": "跨境维权与赔偿名单；摘要信息充分。"
+    },
+    {
+      "id": "2112199853606434033",
+      "rank": 4,
+      "title": "如何看待特朗普称「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座」？",
+      "url": "https://www.zhihu.com/question/2112199853606434033",
+      "summary": "CCTV国际时讯消息，美国总统特朗普当地时间12月3日签署一项法案，旨在加快能源和基础设施项目的联邦审批流程，并确保新建的人工智能数据中心不会增加消费者的电费账单。这一法案此前已在国会参众两院获得通过。 在签署这项法案前，特朗普在白宫发表讲话，对比中美基建速度称：“中国在过去4年里建成了11座核电站，而美国在40年里才建成了一座。在美国，一座工厂获准建设需要7年，一条新的输电线路获批需要17年，一条公路需要26年…",
+      "entities": [
+        {
+          "type": "person",
+          "name": "特朗普"
+        },
+        {
+          "type": "org",
+          "name": "白宫"
+        },
+        {
+          "type": "org",
+          "name": "美国国会"
+        },
+        {
+          "type": "event",
+          "name": "特朗普签署加快能源与基建审批法案"
+        },
+        {
+          "type": "event",
+          "name": "对比中美核电站建设速度"
+        },
+        {
+          "type": "place",
+          "name": "中国"
+        },
+        {
+          "type": "place",
+          "name": "美国"
+        },
+        {
+          "type": "place",
+          "name": "白宫"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "白宫",
+          "美国国会"
+        ],
+        "products": [],
+        "events": [
+          "特朗普签署加快能源与基建审批法案",
+          "对比中美核电站建设速度"
+        ],
+        "people": [
+          "特朗普"
+        ],
+        "places": [
+          "中国",
+          "美国",
+          "白宫"
+        ]
+      },
+      "time_cues": [
+        "当地时间12月3日",
+        "过去4年",
+        "40年"
+      ],
+      "domains": [
+        "politics",
+        "energy",
+        "ai"
+      ],
+      "notes": "法案同时提到AI数据中心电费；政治×能源×AI基建。"
+    },
+    {
+      "id": "2109806720298112347",
+      "rank": 5,
+      "title": "大批星二代依托父辈行业资源扎堆出道，观众真的会买账吗？",
+      "url": "https://www.zhihu.com/question/2109806720298112347",
+      "summary": "长安街知事 11月18日，陆毅的女儿贝儿签约百沐娱乐，宣布以歌手身份出道，12月5日她将在央视鸿蒙星光盛典完成首秀。 小沈阳的女儿去年在韩国出道，陈奕迅的女儿签约华纳，黄磊的女儿走上VOGUE红毯，郭涛的儿子领衔主演青春电影。名单还在拉长：聂远女儿、曹颖儿子、邵兵儿子……内娱像是突然开了闸，批量涌入星二代。 1 子承父业在各行各业并不鲜见，但由星二代口中说出，竟一时争议四起。 演员郭涛的儿子、19岁的“小石头”郭子…",
+      "entities": [
+        {
+          "type": "person",
+          "name": "贝儿"
+        },
+        {
+          "type": "person",
+          "name": "陆毅"
+        },
+        {
+          "type": "person",
+          "name": "小沈阳"
+        },
+        {
+          "type": "person",
+          "name": "陈奕迅"
+        },
+        {
+          "type": "person",
+          "name": "黄磊"
+        },
+        {
+          "type": "person",
+          "name": "郭涛"
+        },
+        {
+          "type": "org",
+          "name": "百沐娱乐"
+        },
+        {
+          "type": "org",
+          "name": "华纳"
+        },
+        {
+          "type": "org",
+          "name": "VOGUE"
+        },
+        {
+          "type": "org",
+          "name": "央视鸿蒙星光盛典"
+        },
+        {
+          "type": "event",
+          "name": "星二代扎堆出道"
+        },
+        {
+          "type": "event",
+          "name": "贝儿签约出道首秀"
+        },
+        {
+          "type": "place",
+          "name": "韩国"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "百沐娱乐",
+          "华纳",
+          "VOGUE",
+          "央视鸿蒙星光盛典"
+        ],
+        "products": [],
+        "events": [
+          "星二代扎堆出道",
+          "贝儿签约出道首秀"
+        ],
+        "people": [
+          "贝儿",
+          "陆毅",
+          "小沈阳",
+          "陈奕迅",
+          "黄磊",
+          "郭涛"
+        ],
+        "places": [
+          "韩国"
+        ]
+      },
+      "time_cues": [
+        "11月18日",
+        "12月5日"
+      ],
+      "domains": [
+        "entertainment"
+      ],
+      "notes": "娱乐圈 generational 资源话题。"
+    },
+    {
+      "id": "2111075898581574010",
+      "rank": 6,
+      "title": "如何评价小米YU7GT 将于 2027 年 1 月 1 日起上调售价至 40.99 万元起？",
+      "url": "https://www.zhihu.com/question/2111075898581574010",
+      "summary": "",
+      "entities": [
+        {
+          "type": "org",
+          "name": "小米"
+        },
+        {
+          "type": "product",
+          "name": "小米YU7GT"
+        },
+        {
+          "type": "event",
+          "name": "YU7GT上调售价至40.99万元起"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "小米"
+        ],
+        "products": [
+          "小米YU7GT"
+        ],
+        "events": [
+          "YU7GT上调售价至40.99万元起"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "2027年1月1日起"
+      ],
+      "domains": [
+        "auto",
+        "tech"
+      ],
+      "notes": "摘要为空，仅能从标题打标；置信度偏低。"
+    },
+    {
+      "id": "2112199119024427845",
+      "rank": 7,
+      "title": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "url": "https://www.zhihu.com/question/2112199119024427845",
+      "summary": "2026 年 12 月 3 日，Google 宣布，Chrome 将于 2027 年 3 月 15 日起停止信任使用 ECDSA P-256 密钥的证书颁发机构，受影响的网站将直接出现全屏安全警告。 值得注意的是，P-256 并不是什么早已过时的密码学算法，而是目前 HTTPS、Passkey、硬件安全模块等领域广泛使用的主流算法。 同一天，Mozilla 也确认，至少一种广泛部署的公钥密码系统在传统密码分析方面出现了重大突破，并认为 P-384 和 RSA-4096 暂时没有受到直接威胁。…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "Google"
+        },
+        {
+          "type": "org",
+          "name": "谷歌"
+        },
+        {
+          "type": "org",
+          "name": "Mozilla"
+        },
+        {
+          "type": "org",
+          "name": "Chrome"
+        },
+        {
+          "type": "product",
+          "name": "P-256"
+        },
+        {
+          "type": "product",
+          "name": "ECDSA P-256"
+        },
+        {
+          "type": "product",
+          "name": "P-384"
+        },
+        {
+          "type": "product",
+          "name": "RSA-4096"
+        },
+        {
+          "type": "product",
+          "name": "HTTPS"
+        },
+        {
+          "type": "product",
+          "name": "Passkey"
+        },
+        {
+          "type": "product",
+          "name": "Chrome"
+        },
+        {
+          "type": "event",
+          "name": "谷歌宣布淘汰P-256 CA证书"
+        },
+        {
+          "type": "event",
+          "name": "Mozilla确认公钥密码系统密码分析重大突破"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "Google",
+          "谷歌",
+          "Mozilla",
+          "Chrome"
+        ],
+        "products": [
+          "P-256",
+          "ECDSA P-256",
+          "P-384",
+          "RSA-4096",
+          "HTTPS",
+          "Passkey",
+          "Chrome"
+        ],
+        "events": [
+          "谷歌宣布淘汰P-256 CA证书",
+          "Mozilla确认公钥密码系统密码分析重大突破"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "2026年12月3日",
+        "2027年3月15日起",
+        "三个多月"
+      ],
+      "domains": [
+        "tech",
+        "crypto",
+        "security",
+        "ai"
+      ],
+      "notes": "标题追问AI发现了什么；摘要含Mozilla与传统密码分析突破。支撑实体：Mozilla、密码分析、P-256/P-384/RSA-4096。"
+    },
+    {
+      "id": "1924912454988731256",
+      "rank": 8,
+      "title": "《西游记》中，真的是大海里是水，但龙宫内是干的吗？如果是的话，各个人物进龙宫时怎么晾干衣服？",
+      "url": "https://www.zhihu.com/question/1924912454988731256",
+      "summary": "如果有水，人物进出时衣服岂不是湿的了吗？",
+      "entities": [
+        {
+          "type": "product",
+          "name": "《西游记》"
+        },
+        {
+          "type": "place",
+          "name": "龙宫"
+        },
+        {
+          "type": "place",
+          "name": "大海"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "《西游记》"
+        ],
+        "events": [],
+        "people": [],
+        "places": [
+          "龙宫",
+          "大海"
+        ]
+      },
+      "time_cues": [],
+      "domains": [
+        "entertainment",
+        "culture"
+      ],
+      "notes": "虚构作品设定讨论；摘要极短。"
+    },
+    {
+      "id": "2095441877596125151",
+      "rank": 9,
+      "title": "士兵突击中，甘小宁因为没吃早饭和头天晚上站岗导致没去成老A，为啥不跟成才一样再来一次？",
+      "url": "https://www.zhihu.com/question/2095441877596125151",
+      "summary": "",
+      "entities": [
+        {
+          "type": "person",
+          "name": "甘小宁"
+        },
+        {
+          "type": "person",
+          "name": "成才"
+        },
+        {
+          "type": "org",
+          "name": "老A"
+        },
+        {
+          "type": "product",
+          "name": "《士兵突击》"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "老A"
+        ],
+        "products": [
+          "《士兵突击》"
+        ],
+        "events": [],
+        "people": [
+          "甘小宁",
+          "成才"
+        ],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "entertainment"
+      ],
+      "notes": "摘要为空，仅标题打标。"
+    },
+    {
+      "id": "2112495874643342726",
+      "rank": 10,
+      "title": "如何评价 OpenAI 公开最新成果，宣称否定四维光滑庞加莱猜想？",
+      "url": "https://www.zhihu.com/question/2112495874643342726",
+      "summary": "近期，OpenAI 在其数学开源仓库中更新了一项重磅进展，指向了拓扑学中的著名开放问题——四维光滑庞加莱猜想的否定（the negation of the smooth Poincaré conjecture in dimension four）。",
+      "entities": [
+        {
+          "type": "org",
+          "name": "OpenAI"
+        },
+        {
+          "type": "product",
+          "name": "OpenAI数学开源仓库"
+        },
+        {
+          "type": "event",
+          "name": "OpenAI宣称否定四维光滑庞加莱猜想"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "OpenAI"
+        ],
+        "products": [
+          "OpenAI数学开源仓库"
+        ],
+        "events": [
+          "OpenAI宣称否定四维光滑庞加莱猜想"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "近期"
+      ],
+      "domains": [
+        "ai",
+        "math",
+        "tech"
+      ],
+      "notes": "经典数学开放问题；与密码学无直接共现词，勿与P-256强行等同。"
+    },
+    {
+      "id": "2112189018922403135",
+      "rank": 11,
+      "title": "闲鱼等二手平台交易数据现身个税APP，平台称报送不等于征税，个人折价卖闲置不缴个税但应申报，如何解读？",
+      "url": "https://www.zhihu.com/question/2112189018922403135",
+      "summary": "界面新闻记者｜宋佳楠 近期，不少网友在个税APP内发现新增了“平台内的经营”收入明细栏目，闲鱼、千岛等二手平台的交易数据被展示出来。 有网友晒出截图，相关栏目内出现几百元到数万元不等的平台销售货物收入记录。有人疑惑，自己只是偶尔转手旧衣物、旧数码产品等，折价卖出难道也要报税缴税？也有网友担心，平台上报数据之后会自动产生税款，后续面临补税、滞纳金的风险。 网友在社交平台上晒出的涉及二手平台的税款信息 12…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "闲鱼"
+        },
+        {
+          "type": "org",
+          "name": "千岛"
+        },
+        {
+          "type": "product",
+          "name": "个税APP"
+        },
+        {
+          "type": "product",
+          "name": "平台内的经营"
+        },
+        {
+          "type": "event",
+          "name": "二手平台交易数据现身个税APP"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "闲鱼",
+          "千岛"
+        ],
+        "products": [
+          "个税APP",
+          "平台内的经营"
+        ],
+        "events": [
+          "二手平台交易数据现身个税APP"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "近期"
+      ],
+      "domains": [
+        "finance",
+        "legal",
+        "society"
+      ],
+      "notes": "平台报送≠自动征税的解读争议。"
+    },
+    {
+      "id": "2111562810194916086",
+      "rank": 12,
+      "title": "路虎卫士倒车能爬上轿车车顶，这种越野能力放在城市道路上，到底是本事还是隐患？",
+      "url": "https://www.zhihu.com/question/2111562810194916086",
+      "summary": "12 月 2 日早 8 点 32 分，石家庄新华区新华路与华安街路口，一辆路虎卫士先追尾前方的问界 M8，随后挂倒挡后倒，顺着后方一辆老款本田奥德赛的车头爬上了车顶，后半段还压在再往后一辆红色 SUV 的引擎盖上。三车受损，无人伤亡，责任认定还没通报。 [图片] 卫士 110 接近角 38°、离去角 40°，空气悬架最高把离地间隙抬到 291mm，整备质量 2.6 吨。同一套通过性，在越野场地叫本事，在早高峰路口就成了一辆车倒着爬上另一辆车的车顶。…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "路虎"
+        },
+        {
+          "type": "org",
+          "name": "问界"
+        },
+        {
+          "type": "org",
+          "name": "本田"
+        },
+        {
+          "type": "product",
+          "name": "路虎卫士"
+        },
+        {
+          "type": "product",
+          "name": "卫士110"
+        },
+        {
+          "type": "product",
+          "name": "问界M8"
+        },
+        {
+          "type": "product",
+          "name": "本田奥德赛"
+        },
+        {
+          "type": "event",
+          "name": "石家庄路虎卫士倒车爬上轿车车顶事故"
+        },
+        {
+          "type": "place",
+          "name": "石家庄"
+        },
+        {
+          "type": "place",
+          "name": "新华区"
+        },
+        {
+          "type": "place",
+          "name": "新华路"
+        },
+        {
+          "type": "place",
+          "name": "华安街"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "路虎",
+          "问界",
+          "本田"
+        ],
+        "products": [
+          "路虎卫士",
+          "卫士110",
+          "问界M8",
+          "本田奥德赛"
+        ],
+        "events": [
+          "石家庄路虎卫士倒车爬上轿车车顶事故"
+        ],
+        "people": [],
+        "places": [
+          "石家庄",
+          "新华区",
+          "新华路",
+          "华安街"
+        ]
+      },
+      "time_cues": [
+        "12月2日早8点32分"
+      ],
+      "domains": [
+        "auto",
+        "society"
+      ],
+      "notes": "城市道路越野能力争议；地方交通事故。"
+    },
+    {
+      "id": "2112157116400247163",
+      "rank": 13,
+      "title": "短途蹭饭商务座将成历史，高铁商务座起步价100千米算，有车次30元商务座将涨至约200元，有何影响？",
+      "url": "https://www.zhihu.com/question/2112157116400247163",
+      "summary": "国铁集团12月28日施行新规，“短途蹭饭商务座”将成历史。 据极目新闻报道，近日，记者注意到，铁路12306官网更新了《中国国家铁路集团有限公司铁路客运价格规则》，其中对旅客票价的起码里程进行调整， 新规将于2026年12月28日起施行。 [图片] 根据新规，普速旅客列车硬座、软座客票起码里程为20千米，空调票20千米，加快票100千米，卧铺票400千米。动车组旅客列车二等座、多功能座、一等座、优选一等座、特等座等为20千米， 商务座100…",
+      "entities": [
+        {
+          "type": "org",
+          "name": "国铁集团"
+        },
+        {
+          "type": "org",
+          "name": "铁路12306"
+        },
+        {
+          "type": "product",
+          "name": "高铁商务座"
+        },
+        {
+          "type": "product",
+          "name": "《铁路客运价格规则》"
+        },
+        {
+          "type": "event",
+          "name": "商务座起码里程调整至100千米"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "国铁集团",
+          "铁路12306"
+        ],
+        "products": [
+          "高铁商务座",
+          "《铁路客运价格规则》"
+        ],
+        "events": [
+          "商务座起码里程调整至100千米"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "2026年12月28日起施行"
+      ],
+      "domains": [
+        "society",
+        "finance"
+      ],
+      "notes": "票价规则调整；社会民生。"
+    },
+    {
+      "id": "2110079622146678886",
+      "rank": 14,
+      "title": "如何评价凡人修仙传203集？",
+      "url": "https://www.zhihu.com/question/2110079622146678886",
+      "summary": "(ღ˘︶˘ღ)",
+      "entities": [
+        {
+          "type": "product",
+          "name": "《凡人修仙传》"
+        },
+        {
+          "type": "event",
+          "name": "凡人修仙传第203集"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "《凡人修仙传》"
+        ],
+        "events": [
+          "凡人修仙传第203集"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "entertainment"
+      ],
+      "notes": "摘要几乎无信息；同板块虚构娱乐。"
+    },
+    {
+      "id": "2111929392238806207",
+      "rank": 15,
+      "title": "如何看待谷歌Antigravity（Gemini开发平台）开始支持中国香港、中国澳门地区？",
+      "url": "https://www.zhihu.com/question/2111929392238806207",
+      "summary": "IT之家 12 月 3 日消息，当地时间 12 月 3 日，谷歌更新了 FAQ 页面，其中 Google Antigravity 支持地区中新增了 Hong Kong（香港）和 Macau（澳门）两个地区。当然，中国台湾地区此前已提供支持。 [图片] 据香港科技媒体《流动日报》今日报道，Antigravity 已能够在香港地区直连，用户不必更改账号地区即可访问 Antigravity（AGY）平台。香港《经济日报》及其他科技媒体也报道了此次地区开放消息。 模型支持方面，Gemini 4 Hydrogen …",
+      "entities": [
+        {
+          "type": "org",
+          "name": "谷歌"
+        },
+        {
+          "type": "org",
+          "name": "Google"
+        },
+        {
+          "type": "product",
+          "name": "Antigravity"
+        },
+        {
+          "type": "product",
+          "name": "Gemini"
+        },
+        {
+          "type": "product",
+          "name": "Gemini 4 Hydrogen"
+        },
+        {
+          "type": "event",
+          "name": "Antigravity支持香港澳门"
+        },
+        {
+          "type": "place",
+          "name": "中国香港"
+        },
+        {
+          "type": "place",
+          "name": "中国澳门"
+        },
+        {
+          "type": "place",
+          "name": "中国台湾"
+        },
+        {
+          "type": "place",
+          "name": "Hong Kong"
+        },
+        {
+          "type": "place",
+          "name": "Macau"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "谷歌",
+          "Google"
+        ],
+        "products": [
+          "Antigravity",
+          "Gemini",
+          "Gemini 4 Hydrogen"
+        ],
+        "events": [
+          "Antigravity支持香港澳门"
+        ],
+        "people": [],
+        "places": [
+          "中国香港",
+          "中国澳门",
+          "中国台湾",
+          "Hong Kong",
+          "Macau"
+        ]
+      },
+      "time_cues": [
+        "12月3日"
+      ],
+      "domains": [
+        "ai",
+        "tech"
+      ],
+      "notes": "与P-256同日谷歌动态，但是产品线不同；不宜仅凭同公司成对。"
+    },
+    {
+      "id": "2111837763486218226",
+      "rank": 16,
+      "title": "网友主动退还公司错发工资，后被以绩效不达标为由辞退，当事人怀疑辞退和还工资有关，真的有关吗？该怎么办？",
+      "url": "https://www.zhihu.com/question/2111837763486218226",
+      "summary": "[图片] [图片] [图片]",
+      "entities": [
+        {
+          "type": "event",
+          "name": "错发工资退还后被辞退"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [],
+        "events": [
+          "错发工资退还后被辞退"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "legal",
+        "society"
+      ],
+      "notes": "摘要仅图片占位，实体稀疏，置信度低。"
+    },
+    {
+      "id": "415822512",
+      "rank": 17,
+      "title": "为什么王漫妮在上海当个柜员，都能当出优越感，觉得比公务员强？",
+      "url": "https://www.zhihu.com/question/415822512",
+      "summary": "王漫妮回家的时候，看不起公务员，看不起这个看不起那个，还在那一直回忆卖衣服的时候，给别人鞠躬的场景。给别人低三下四的鞠躬就这么有意思吗？还鞠躬鞠上瘾了？",
+      "entities": [
+        {
+          "type": "person",
+          "name": "王漫妮"
+        },
+        {
+          "type": "product",
+          "name": "《我的前半生》相关角色语境"
+        },
+        {
+          "type": "place",
+          "name": "上海"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "《我的前半生》相关角色语境"
+        ],
+        "events": [],
+        "people": [
+          "王漫妮"
+        ],
+        "places": [
+          "上海"
+        ]
+      },
+      "time_cues": [],
+      "domains": [
+        "entertainment",
+        "society"
+      ],
+      "notes": "影视角色讨论；实体偏弱。"
+    },
+    {
+      "id": "663075229",
+      "rank": 18,
+      "title": "马的性子那么烈怎么被驯服的？",
+      "url": "https://www.zhihu.com/question/663075229",
+      "summary": "听说马断腿了会把自己跑死，那么烈的动物如何被人类给驯服的？",
+      "entities": [],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [],
+        "events": [],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "lifestyle",
+        "culture"
+      ],
+      "notes": "通用知识问答；几乎无新闻实体。"
+    },
+    {
+      "id": "2111948324542719974",
+      "rank": 19,
+      "title": "如何评价2026年12月米哈游《绝区零》3.4版本，新AI女角色Jinni？",
+      "url": "https://www.zhihu.com/question/2111948324542719974",
+      "summary": "[图片] [图片]",
+      "entities": [
+        {
+          "type": "org",
+          "name": "米哈游"
+        },
+        {
+          "type": "product",
+          "name": "《绝区零》"
+        },
+        {
+          "type": "product",
+          "name": "Jinni"
+        },
+        {
+          "type": "event",
+          "name": "绝区零3.4版本"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "米哈游"
+        ],
+        "products": [
+          "《绝区零》",
+          "Jinni"
+        ],
+        "events": [
+          "绝区零3.4版本"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "2026年12月"
+      ],
+      "domains": [
+        "entertainment",
+        "ai"
+      ],
+      "notes": "摘要仅图片；游戏版本评价。"
+    },
+    {
+      "id": "2112448347923669233",
+      "rank": 20,
+      "title": "比特币跌破43000美元，日内跌超16%，创2024年2月以来新低，还会持续下跌吗？",
+      "url": "https://www.zhihu.com/question/2112448347923669233",
+      "summary": "12月5日，AI和量子计算引发资产安全性担忧，比特币跌破43000美元，创2024年2月以来新低，日内跌超16%。 比特币跌破43000美元",
+      "entities": [
+        {
+          "type": "product",
+          "name": "比特币"
+        },
+        {
+          "type": "event",
+          "name": "比特币跌破43000美元"
+        },
+        {
+          "type": "event",
+          "name": "日内跌超16%"
+        },
+        {
+          "type": "event",
+          "name": "创2024年2月以来新低"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "比特币"
+        ],
+        "events": [
+          "比特币跌破43000美元",
+          "日内跌超16%",
+          "创2024年2月以来新低"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "12月5日",
+        "2024年2月以来"
+      ],
+      "domains": [
+        "finance",
+        "crypto"
+      ],
+      "notes": "摘要明确写『AI和量子计算引发资产安全性担忧』——与P-256密码学冲击叙事可形成跨域候选假设。"
+    },
+    {
+      "id": "2112186142477111302",
+      "rank": 21,
+      "title": "黄仁勋的美国参议院听证会为何议员会问出「猫王还活着吗」「晚上出发能登陆太阳吗」这种离谱问题？有何用意？",
+      "url": "https://www.zhihu.com/question/2112186142477111302",
+      "summary": "“你相信猫王还活着吗？”“你觉得晚上出发，就能登陆太阳吗？”“你觉得这很好笑吗？”“你是唯一一个不看自己公司新闻的CEO吗？” 当地时间12月3日，英伟达首席执行官黄仁勋在美国参议院银行委员会接受了长达三个多小时的公开质询。其间，一些美国议员抛出了大量颇为出人意料的问题。 猫王、登陆太阳、福尔摩斯共和党参议员约翰·肯尼迪刚开始提问，就谈起了黄仁勋前一天参加科技大会的表现。 前一天，黄仁勋曾意外现身英伟达G…",
+      "entities": [
+        {
+          "type": "person",
+          "name": "黄仁勋"
+        },
+        {
+          "type": "person",
+          "name": "约翰·肯尼迪"
+        },
+        {
+          "type": "org",
+          "name": "英伟达"
+        },
+        {
+          "type": "org",
+          "name": "美国参议院银行委员会"
+        },
+        {
+          "type": "event",
+          "name": "黄仁勋美国参议院听证会"
+        },
+        {
+          "type": "place",
+          "name": "美国"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "英伟达",
+          "美国参议院银行委员会"
+        ],
+        "products": [],
+        "events": [
+          "黄仁勋美国参议院听证会"
+        ],
+        "people": [
+          "黄仁勋",
+          "约翰·肯尼迪"
+        ],
+        "places": [
+          "美国"
+        ]
+      },
+      "time_cues": [
+        "当地时间12月3日"
+      ],
+      "domains": [
+        "politics",
+        "tech",
+        "ai"
+      ],
+      "notes": "议员提问风格争议；美政界审视AI芯片巨头。"
+    },
+    {
+      "id": "2112078672291160766",
+      "rank": 22,
+      "title": "如何评价《一人之下》最新话：黑管儿就是张楚岚的爹？",
+      "url": "https://www.zhihu.com/question/2112078672291160766",
+      "summary": "",
+      "entities": [
+        {
+          "type": "person",
+          "name": "张楚岚"
+        },
+        {
+          "type": "person",
+          "name": "黑管儿"
+        },
+        {
+          "type": "product",
+          "name": "《一人之下》"
+        },
+        {
+          "type": "event",
+          "name": "最新话剧情讨论"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "《一人之下》"
+        ],
+        "events": [
+          "最新话剧情讨论"
+        ],
+        "people": [
+          "张楚岚",
+          "黑管儿"
+        ],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "entertainment"
+      ],
+      "notes": "摘要为空。"
+    },
+    {
+      "id": "288081526",
+      "rank": 23,
+      "title": "《我爱我家》是否被过誉？",
+      "url": "https://www.zhihu.com/question/288081526",
+      "summary": "一个老套的剧 不新鲜 不活泼 今天年轻人已经无人记得 也造不成深刻影响 是否被过誉？和武林外传比又如何？",
+      "entities": [
+        {
+          "type": "product",
+          "name": "《我爱我家》"
+        },
+        {
+          "type": "product",
+          "name": "《武林外传》"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "《我爱我家》",
+          "《武林外传》"
+        ],
+        "events": [],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "entertainment"
+      ],
+      "notes": "经典剧评价；无新闻事件。"
+    },
+    {
+      "id": "2103812161579508165",
+      "rank": 24,
+      "title": "大家都是如何理解《后会友期》节目中张萌对马天宇的感情？",
+      "url": "https://www.zhihu.com/question/2103812161579508165",
+      "summary": "最近看了芒果TV录制发布的一档综艺节目《后会友期》。其中马天宇、张萌两个嘉宾有各自的人格魅力。但张萌对于马天宇那种修复感情的执念用我的“异性关系”中的认知是无法理解的。所以希望从如下角度获得大家对于这个事情的观点和看法： 1. 张萌对马天宇到底是“姐弟式照顾”，还是想发展进一步亲密关系？单方面把非血缘关系认作“家人”是否越界、是否奇怪？ 2. 为什么毛不易类似的关于亲密关系的公开表达被严厉批评，而张萌这种…",
+      "entities": [
+        {
+          "type": "person",
+          "name": "张萌"
+        },
+        {
+          "type": "person",
+          "name": "马天宇"
+        },
+        {
+          "type": "person",
+          "name": "毛不易"
+        },
+        {
+          "type": "org",
+          "name": "芒果TV"
+        },
+        {
+          "type": "product",
+          "name": "《后会友期》"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "芒果TV"
+        ],
+        "products": [
+          "《后会友期》"
+        ],
+        "events": [],
+        "people": [
+          "张萌",
+          "马天宇",
+          "毛不易"
+        ],
+        "places": []
+      },
+      "time_cues": [
+        "最近"
+      ],
+      "domains": [
+        "entertainment"
+      ],
+      "notes": "综艺嘉宾关系讨论。"
+    },
+    {
+      "id": "2109276279296086524",
+      "rank": 25,
+      "title": "读《三国志》时，应该怎样看待《三国演义》留下的「尊刘贬曹」印象？",
+      "url": "https://www.zhihu.com/question/2109276279296086524",
+      "summary": "我从小说入门三国，很长时间都天然觉得蜀汉更「正统」。后来接触史书，发现曹魏、孙吴和蜀汉的叙事复杂得多。读者该如何区分文学立场与历史判断？",
+      "entities": [
+        {
+          "type": "org",
+          "name": "蜀汉"
+        },
+        {
+          "type": "org",
+          "name": "曹魏"
+        },
+        {
+          "type": "org",
+          "name": "孙吴"
+        },
+        {
+          "type": "product",
+          "name": "《三国志》"
+        },
+        {
+          "type": "product",
+          "name": "《三国演义》"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "蜀汉",
+          "曹魏",
+          "孙吴"
+        ],
+        "products": [
+          "《三国志》",
+          "《三国演义》"
+        ],
+        "events": [],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "history",
+        "culture"
+      ],
+      "notes": "文史阅读方法；非突发新闻。"
+    },
+    {
+      "id": "2111892482027938165",
+      "rank": 26,
+      "title": "对于「墓主人」而言，「盗墓」和「考古」有什么区别？",
+      "url": "https://www.zhihu.com/question/2111892482027938165",
+      "summary": "请从墓主人的角度分析，谢谢！",
+      "entities": [],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [],
+        "events": [],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "culture",
+        "history"
+      ],
+      "notes": "摘要极短概念题；实体稀疏。"
+    },
+    {
+      "id": "2111930470720201235",
+      "rank": 27,
+      "title": "张展硕以3分31秒81破世界纪录，夺得短池世锦赛男子400米自由泳金牌，如何评价他的亮眼表现？",
+      "url": "https://www.zhihu.com/question/2111930470720201235",
+      "summary": "在刚刚结束的2026年世界短池游泳锦标赛男子400米自由泳决赛中，中国选手张展硕以3分31秒81破世界纪录并夺得冠军。这是中国队本届赛事第二枚金牌。 破世界纪录！张展硕夺得短池世锦赛男子400米自由泳金牌 更多资讯请下载央视新闻客户端",
+      "entities": [
+        {
+          "type": "person",
+          "name": "张展硕"
+        },
+        {
+          "type": "org",
+          "name": "中国队"
+        },
+        {
+          "type": "event",
+          "name": "2026年世界短池游泳锦标赛"
+        },
+        {
+          "type": "event",
+          "name": "男子400米自由泳破世界纪录夺金"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [
+          "中国队"
+        ],
+        "products": [],
+        "events": [
+          "2026年世界短池游泳锦标赛",
+          "男子400米自由泳破世界纪录夺金"
+        ],
+        "people": [
+          "张展硕"
+        ],
+        "places": []
+      },
+      "time_cues": [
+        "刚刚结束",
+        "2026年"
+      ],
+      "domains": [
+        "sports"
+      ],
+      "notes": "体育成绩；摘要充分。"
+    },
+    {
+      "id": "9311150998",
+      "rank": 28,
+      "title": "日本的地铁车站和民宅这么近距离是如何处理噪音和震动等问题的？",
+      "url": "https://www.zhihu.com/question/9311150998",
+      "summary": "[图片] [图片]",
+      "entities": [
+        {
+          "type": "place",
+          "name": "日本"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [],
+        "events": [],
+        "people": [],
+        "places": [
+          "日本"
+        ]
+      },
+      "time_cues": [],
+      "domains": [
+        "lifestyle",
+        "tech"
+      ],
+      "notes": "摘要仅图片，实体置信度低。"
+    },
+    {
+      "id": "2046112796560077627",
+      "rank": 29,
+      "title": "玻璃硬盘空间大，能不能代替普通硬盘？",
+      "url": "https://www.zhihu.com/question/2046112796560077627",
+      "summary": "目前玻璃硬盘小规模量产 P.S. 原提问和描述都说成了“玻璃磁盘”但它并不是“磁”盘，故更正）",
+      "entities": [
+        {
+          "type": "product",
+          "name": "玻璃硬盘"
+        },
+        {
+          "type": "event",
+          "name": "玻璃硬盘小规模量产"
+        }
+      ],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [
+          "玻璃硬盘"
+        ],
+        "events": [
+          "玻璃硬盘小规模量产"
+        ],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [
+        "目前"
+      ],
+      "domains": [
+        "tech"
+      ],
+      "notes": "摘要很短；产品可行性讨论。"
+    },
+    {
+      "id": "2063012230350878549",
+      "rank": 30,
+      "title": "新家刚装修好，有什么比较好的除甲醛的方法吗？",
+      "url": "https://www.zhihu.com/question/2063012230350878549",
+      "summary": "我家装修好了，想带小孩快点住进去，有什么比较快速除甲醛的方法吗？",
+      "entities": [],
+      "entities_by_type": {
+        "orgs": [],
+        "products": [],
+        "events": [],
+        "people": [],
+        "places": []
+      },
+      "time_cues": [],
+      "domains": [
+        "lifestyle"
+      ],
+      "notes": "生活问答；无新闻实体。"
+    }
+  ]
+}

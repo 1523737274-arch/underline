@@ -1,0 +1,43 @@
+{
+  "note": "regex fallback only; Demo uses curated candidates.json",
+  "pair_count": 3,
+  "pairs": [
+    {
+      "id_a": "2112199119024427845",
+      "id_b": "2111929392238806207",
+      "title_a": "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？",
+      "title_b": "如何看待谷歌Antigravity（Gemini开发平台）开始支持中国香港、中国澳门地区？",
+      "url_a": "https://www.zhihu.com/question/2112199119024427845",
+      "url_b": "https://www.zhihu.com/question/2111929392238806207",
+      "common_entities": [
+        "Google",
+        "谷歌"
+      ],
+      "score": 2
+    },
+    {
+      "id_a": "2112275417541501345",
+      "id_b": "9311150998",
+      "title_a": "小林制药保健品致数百人死亡、上千人肾损伤，暴露出哪些问题？跨境消费者被排除出赔偿名单，还能成功维权吗？",
+      "title_b": "日本的地铁车站和民宅这么近距离是如何处理噪音和震动等问题的？",
+      "url_a": "https://www.zhihu.com/question/2112275417541501345",
+      "url_b": "https://www.zhihu.com/question/9311150998",
+      "common_entities": [
+        "日本"
+      ],
+      "score": 1
+    },
+    {
+      "id_a": "2112199853606434033",
+      "id_b": "2112186142477111302",
+      "title_a": "如何看待特朗普称「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座」？",
+      "title_b": "黄仁勋的美国参议院听证会为何议员会问出「猫王还活着吗」「晚上出发能登陆太阳吗」这种离谱问题？有何用意？",
+      "url_a": "https://www.zhihu.com/question/2112199853606434033",
+      "url_b": "https://www.zhihu.com/question/2112186142477111302",
+      "common_entities": [
+        "美国"
+      ],
+      "score": 1
+    }
+  ]
+}
