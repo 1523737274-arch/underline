@@ -118,8 +118,13 @@
   .start-inner {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    margin-top: -6vh;
+    margin-top: -4vh;
+    padding: 0 28px;
+    max-width: 42rem;
   }
   .start-title {
     margin: 0;
@@ -132,15 +137,33 @@
     color: var(--paper-bright);
     font-feature-settings: "kern" 0;
   }
+  .start-lead {
+    margin: 1.85rem 0 0;
+    max-width: 22em;
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+    color: var(--paper);
+  }
+  .start-meta {
+    margin: 0.85rem 0 0;
+    max-width: 40em;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .start-meta[hidden] { display: none !important; }
   .start-enter {
     appearance: none;
     -webkit-appearance: none;
-    position: absolute;
+    position: relative;
     z-index: 2;
-    left: 50%;
-    bottom: max(44px, 8.5vh);
-    transform: translateX(-50%);
-    margin: 0;
+    margin: 2.6rem 0 0;
     border: 1px solid var(--paper);
     border-radius: var(--radius);
     background: var(--paper);
@@ -863,6 +886,10 @@
     .detail { padding: 18px 16px 32px; }
     header { padding: 14px 16px; }
     .start-title { font-size: clamp(3.25rem, 18vw, 5rem); }
+    .start-inner { margin-top: 0; padding: 0 20px; }
+    .start-lead { margin-top: 1.35rem; font-size: 1rem; letter-spacing: 0.04em; }
+    .start-meta { letter-spacing: 0.06em; }
+    .start-enter { margin-top: 1.85rem; }
     .brand-btn { letter-spacing: 0.16em; }
   }
 </style>
@@ -872,8 +899,10 @@
   <canvas id="startThreads" aria-hidden="true"></canvas>
   <div class="start-inner">
     <h1 class="start-title">暗线</h1>
+    <p class="start-lead">发现知乎热榜中的跨板块关联。</p>
+    <p class="start-meta" id="startMeta" hidden></p>
+    <button type="button" class="start-enter" id="enterSnapshot">进入</button>
   </div>
-  <button type="button" class="start-enter" id="enterSnapshot">进入</button>
 </div>
 
 <div id="appShell" hidden>
@@ -1923,12 +1952,30 @@ function updateModeSwitch() {
   }
 }
 
+function renderStartMeta() {
+  const el = document.getElementById('startMeta');
+  if (!el) return;
+  const g = SNAPSHOT_GRAPH;
+  if (!g || !Array.isArray(g.nodes)) {
+    el.hidden = true;
+    el.textContent = '';
+    return;
+  }
+  const nNodes = g.node_count || g.nodes.length || 0;
+  const nEdges = typeof g.edge_count === 'number' ? g.edge_count : (g.edges || []).length;
+  const date = formatSnapshotDate(g.snapshot_at);
+  const clock = formatSnapshotClock(g.snapshot_at);
+  el.hidden = false;
+  el.textContent = `本次快照 ${date} ${clock} · ${nNodes} 条 · ${nEdges} 条暗线`;
+}
+
 function showStartScreen() {
   currentMode = 'start';
   currentView = 'home';
   currentDetailId = null;
   graph = SNAPSHOT_GRAPH;
   setTodayUnready(false);
+  renderStartMeta();
   document.getElementById('startScreen').hidden = false;
   document.getElementById('appShell').hidden = true;
   updateModeSwitch();
