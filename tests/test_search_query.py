@@ -13,10 +13,17 @@ from search_query import (  # noqa: E402
     classify_search_hits,
     clean_title,
     concatenated_title_query,
+    markers_for_title,
+    mentions_both_sides,
     pool_side_hits,
     queries_for_pair,
     sources_mentioning_both,
 )
+
+NVIDIA_A = "英伟达推迟提交10-Q，称内部控制存在重大缺陷，股价下跌约8%"
+NVIDIA_A_SUMMARY = "NVIDIA 推迟向监管机构提交10-Q，理由是财务报告内部控制存在重大缺陷，盘中股价下跌约8%。"
+NVIDIA_B = "如何看待英伟达CUDA护城河在2026年下半年松动？"
+NVIDIA_B_SUMMARY = "市场讨论 NVIDIA CUDA 软件生态的护城河在2026年下半年是否松动。"
 
 TITLE_A = "谷歌突然宣布淘汰P-256 CA证书，只留下三个多月的迁移时间，为什么会这样？AI 到底发现了什么？"
 TITLE_B = "比特币跌破43000美元，日内跌超16%，创2024年2月以来新低，还会持续下跌吗？"
@@ -142,6 +149,52 @@ class IntersectionTests(unittest.TestCase):
         self.assertTrue(pooled[0]["retrieved_for_both_queries"])
         both = sources_mentioning_both(pooled, ["P-256", "谷歌"], ["比特币", "43000"])
         self.assertEqual(both, [])
+
+    def test_shared_company_name_is_not_dual_mention(self):
+        markers_a = markers_for_title(NVIDIA_A, None, NVIDIA_A_SUMMARY)
+        markers_b = markers_for_title(NVIDIA_B, None, NVIDIA_B_SUMMARY)
+        self.assertIn("英伟达", markers_a)
+        self.assertIn("英伟达", markers_b)
+        self.assertTrue(any(token in markers_a for token in ("10-Q", "内部控制", "重大缺陷")))
+        self.assertTrue(any(token in markers_b for token in ("CUDA", "护城河")))
+
+        company_only = "英伟达（NVIDIA）今日股价波动，公司未披露其他具体事项。"
+        side_a_only = "英伟达推迟提交10-Q，称内部控制存在重大缺陷，股价下跌约8%。"
+        side_b_only = "英伟达CUDA护城河是否松动，成为2026年下半年的讨论焦点。"
+        both_topics = (
+            "同一篇报道写到，英伟达推迟提交10-Q并承认内部控制存在重大缺陷，"
+            "同时也讨论CUDA护城河是否松动。"
+        )
+        self.assertFalse(mentions_both_sides(company_only, markers_a, markers_b))
+        self.assertFalse(mentions_both_sides(side_a_only, markers_a, markers_b))
+        self.assertFalse(mentions_both_sides(side_b_only, markers_a, markers_b))
+        self.assertTrue(mentions_both_sides(both_topics, markers_a, markers_b))
+
+        hits = [
+            {"title": company_only, "snippet": "", "url": f"https://nv.example/{i}"}
+            for i in range(14)
+        ]
+        hits.append({"title": both_topics, "snippet": "", "url": "https://both.example/nv"})
+        both = sources_mentioning_both(hits, markers_a, markers_b)
+        self.assertEqual([hit["url"] for hit in both], ["https://both.example/nv"])
+
+    def test_shared_org_alias_alone_is_not_enough(self):
+        markers_a = ["NVIDIA", "10-Q"]
+        markers_b = ["英伟达", "CUDA"]
+        self.assertFalse(
+            mentions_both_sides("NVIDIA 即英伟达，除此之外没有具体事件。", markers_a, markers_b)
+        )
+        self.assertTrue(
+            mentions_both_sides("NVIDIA 推迟10-Q，同时 CUDA 护城河受到质疑。", markers_a, markers_b)
+        )
+
+    def test_unlisted_shared_org_alone_is_not_enough(self):
+        markers_a = ["字节跳动", "内控缺陷"]
+        markers_b = ["字节跳动", "推荐算法"]
+        self.assertFalse(mentions_both_sides("字节跳动今日召开例会。", markers_a, markers_b))
+        self.assertTrue(
+            mentions_both_sides("字节跳动被曝内控缺陷，同时调整推荐算法。", markers_a, markers_b)
+        )
 
     def test_url_intersection_kept_once(self):
         url = "https://both.example/story"

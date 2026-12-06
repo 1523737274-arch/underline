@@ -7,7 +7,7 @@ product rules:
 - no support in the evidence → relation none（无关联）
 - quotes must be verbatim sentences from the provided evidence
 - 已证实 requires at least two independent sources that each mention both
-  sides in the same text
+  sides in the same text, beyond a shared company or organization name
 - contrary or reversing evidence refuses 已证实
 - three confidence levels stay corroborated / consistent / speculative
 
@@ -25,7 +25,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Protocol, Sequence
 
-from search_query import looks_contrary, markers_for_title, text_mentions_side
+from search_query import looks_contrary, markers_for_title, mentions_both_sides
 
 PROMPT_PATH = Path(__file__).resolve().parent.parent / "prompts" / "judge_prompt.txt"
 
@@ -124,13 +124,16 @@ def dual_mention_docs(
     markers_a: Sequence[str],
     markers_b: Sequence[str],
 ) -> list[dict]:
-    """External sources whose own text names both sides."""
+    """External sources whose own text discusses both sides' topics.
+
+    A shared company or organization name does not qualify.
+    """
     found = []
     for doc in docs:
         if not _is_external(doc):
             continue
         text = str(doc.get("text") or "")
-        if text_mentions_side(text, markers_a) and text_mentions_side(text, markers_b):
+        if mentions_both_sides(text, markers_a, markers_b):
             found.append(doc)
     return found
 
@@ -279,6 +282,10 @@ def validate_judgment(
             raise JudgmentValidationError("多源一致被拒绝：独立来源不足")
         if not any(quote_in_docs(quote, dual) for quote in quotes):
             raise JudgmentValidationError("多源一致被拒绝：引用必须来自同时提到两侧的来源原文")
+    elif relation == "same_underlying_event" and not dual:
+        raise JudgmentValidationError(
+            "同一底层事件被拒绝：没有来源在同一文本中同时写到两侧各自的议题"
+        )
 
     out = dict(judgment)
     out["relation"] = relation

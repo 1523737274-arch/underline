@@ -8,6 +8,8 @@ title is too short to query.
 The two sides are never joined into one truncated-title query. Callers
 search each side, then keep sources that mention both sides. A single
 source mentioning both sides is the core condition for 多源一致 / 已证实.
+A name shared by both sides, such as the same company, does not count:
+the source must also carry a topic marker that belongs to each side.
 """
 from __future__ import annotations
 
@@ -83,6 +85,81 @@ _STOP = {
 
 # All-caps / short Latin tokens that are not event identities.
 _WEAK_LATIN = {"AI", "APP", "IT", "OK", "PR", "CA", "GT", "US", "UK"}
+
+# Same organization under more than one written form. If each side carries
+# any alias from a group, every alias in that group is shared and cannot
+# by itself prove that a document discusses both topics.
+_ORG_ALIAS_GROUPS: tuple[frozenset[str], ...] = (
+    frozenset({"nvidia", "英伟达"}),
+    frozenset({"google", "谷歌"}),
+    frozenset({"microsoft", "微软"}),
+    frozenset({"apple", "苹果"}),
+    frozenset({"tesla", "特斯拉"}),
+    frozenset({"openai", "chatgpt"}),
+    frozenset({"deepseek", "深度求索"}),
+    frozenset({"tencent", "腾讯"}),
+    frozenset({"mozilla", "火狐"}),
+    frozenset({"amazon", "亚马逊"}),
+    frozenset({"intel", "英特尔"}),
+    frozenset({"amd", "超威"}),
+    frozenset({"bytedance", "字节跳动"}),
+)
+
+# Title residue that shows up in ordinary company coverage and does not
+# identify an event. Shared or not, these are not topic markers.
+_GENERIC_CONTENT = _STOP | {
+    "公司",
+    "市场",
+    "投资者",
+    "分析师",
+    "行业",
+    "今天",
+    "今年",
+    "美国",
+    "中国",
+    "情况",
+    "方面",
+    "下半年",
+    "上半年",
+    "半年",
+    "股价",
+    "下跌",
+    "上涨",
+    "大跌",
+    "大涨",
+    "讨论",
+    "软件",
+    "生态",
+    "核心",
+    "优势",
+    "消息",
+    "公布",
+    "宣布",
+    "交易",
+    "美元",
+    "盘中",
+    "焦点",
+    "经营",
+    "动态",
+    "例会",
+    "其他",
+    "具体",
+    "事项",
+    "波动",
+    "未披露",
+    "理由",
+    "今日",
+    "仍是",
+    "监管",
+    "机构",
+    "报告",
+    "财务",
+}
+
+_CONTENT_SPLIT = re.compile(
+    r"(?:下半年|上半年|以及|是否|存在|仍然|仍|股价|下跌|上涨|大跌|大涨|"
+    r"的|了|在|与|和|或|及|并|将|把|被|对|从|向|而|其|该|这|那|称|约|是|为|有|年)"
+)
 
 # Denial / reversal. If any retrieved source says this, 已证实 is refused.
 CONTRARY_PHRASES: tuple[str, ...] = (
@@ -256,12 +333,53 @@ def _add_marker(found: list[str], seen: set[str], name: str) -> None:
     found.append(name)
 
 
+def _marker_key(marker: str) -> str:
+    return (marker or "").strip().casefold()
+
+
+def _strip_known_orgs(text: str) -> str:
+    out = text or ""
+    names = sorted(
+        {name for group in _ORG_ALIAS_GROUPS for name in group},
+        key=len,
+        reverse=True,
+    )
+    for name in names:
+        if re.search(r"[A-Za-z]", name):
+            out = re.sub(re.escape(name), " ", out, flags=re.IGNORECASE)
+        else:
+            out = out.replace(name, " ")
+    return out
+
+
+def _topic_tokens(title: str, summary: str = "") -> list[str]:
+    """Event wording left after the organization name is removed.
+
+    Codes such as 10-Q and content words such as 内部控制 / 护城河 identify a
+    side. The company name itself is handled separately and must not be the
+    only signal that two stories are the same.
+    """
+    raw = f"{title or ''} {summary or ''}"
+    residue = _strip_known_orgs(raw)
+    found: list[str] = []
+    for code in re.findall(r"\d{1,2}-[A-Za-z]{1,4}|[A-Za-z]{2,}", residue):
+        if code.casefold() not in _WEAK_LATIN:
+            found.append(code)
+    for run in re.findall(r"[\u4e00-\u9fa5]+", residue):
+        for part in _CONTENT_SPLIT.split(run):
+            part = part.strip()
+            # Two-character residue is too common to separate two events.
+            if 3 <= len(part) <= 8 and part not in _GENERIC_CONTENT:
+                found.append(part)
+    return found
+
+
 def markers_for_title(
     title: str,
     entities: Sequence[object] | None = None,
     summary: str = "",
 ) -> list[str]:
-    """Proper nouns and numeric features that identify one side."""
+    """Proper nouns, numeric features, and topic words that identify one side."""
     cleaned = clean_title(title)
     text = f"{cleaned}\n{title or ''}\n{summary or ''}"
     found: list[str] = []
@@ -271,9 +389,11 @@ def markers_for_title(
     for name in extract_entities(title or "", summary or ""):
         _add_marker(found, seen, name)
     for tok in re.findall(
-        r"[A-Za-z]+(?:-[A-Za-z0-9]+)+|[A-Za-z]{2,}|\d{4,}(?:\.\d+)?|\d+\.\d+",
+        r"\d{1,2}-[A-Za-z]{1,4}|[A-Za-z]+(?:-[A-Za-z0-9]+)+|[A-Za-z]{2,}|\d{4,}(?:\.\d+)?|\d+\.\d+",
         text,
     ):
+        _add_marker(found, seen, tok)
+    for tok in _topic_tokens(title or "", summary or ""):
         _add_marker(found, seen, tok)
     return found
 
@@ -282,7 +402,53 @@ def text_mentions_side(text: str, markers: Iterable[str]) -> bool:
     blob = text or ""
     if not blob:
         return False
-    return any(marker and marker in blob for marker in markers)
+    folded = blob.casefold()
+    for marker in markers:
+        if not marker:
+            continue
+        if marker in blob or marker.casefold() in folded:
+            return True
+    return False
+
+
+def shared_marker_keys(markers_a: Iterable[str], markers_b: Iterable[str]) -> set[str]:
+    """Markers that cannot distinguish the two sides.
+
+    Identical strings are shared. So is a company written differently on
+    each side (NVIDIA / 英伟达) once both sides name that organization.
+    """
+    keys_a = {_marker_key(marker) for marker in markers_a}
+    keys_b = {_marker_key(marker) for marker in markers_b}
+    keys_a.discard("")
+    keys_b.discard("")
+    shared = keys_a & keys_b
+    for group in _ORG_ALIAS_GROUPS:
+        if (keys_a & group) and (keys_b & group):
+            shared |= set(group)
+    return shared
+
+
+def distinctive_markers(markers: Iterable[str], shared: set[str]) -> list[str]:
+    found: list[str] = []
+    seen: set[str] = set()
+    for marker in markers:
+        key = _marker_key(marker)
+        if not key or key in shared or key in seen or marker in _GENERIC_CONTENT:
+            continue
+        seen.add(key)
+        found.append(marker)
+    return found
+
+
+def mentions_both_sides(text: str, markers_a: Iterable[str], markers_b: Iterable[str]) -> bool:
+    """True only when the text carries a non-shared topic marker from each side.
+
+    A shared company or organization name is not enough.
+    """
+    shared = shared_marker_keys(markers_a, markers_b)
+    return text_mentions_side(text, distinctive_markers(markers_a, shared)) and text_mentions_side(
+        text, distinctive_markers(markers_b, shared)
+    )
 
 
 def host_from_url(url: str) -> str:
@@ -326,8 +492,9 @@ def classify_search_hits(
         text = f"{title} {snippet}".strip() if snippet and snippet != title else (title or snippet)
         if hit.get("text") and not hit.get("snippet"):
             text = str(hit.get("text") or "").strip() or text
-        mentions_a = text_mentions_side(text, markers_a)
-        mentions_b = text_mentions_side(text, markers_b)
+        shared = shared_marker_keys(markers_a, markers_b)
+        mentions_a = text_mentions_side(text, distinctive_markers(markers_a, shared))
+        mentions_b = text_mentions_side(text, distinctive_markers(markers_b, shared))
         url = str(hit.get("url") or "")
         row = dict(hit)
         row.update(

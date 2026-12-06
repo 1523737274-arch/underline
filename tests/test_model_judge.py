@@ -17,6 +17,16 @@ from model_judge import (  # noqa: E402
     parse_model_json,
     validate_judgment,
 )
+from search_query import markers_for_title  # noqa: E402
+
+NVIDIA_A = "英伟达推迟提交10-Q，称内部控制存在重大缺陷，股价下跌约8%"
+NVIDIA_A_SUMMARY = "NVIDIA 推迟向监管机构提交10-Q，理由是财务报告内部控制存在重大缺陷，盘中股价下跌约8%。"
+NVIDIA_B = "如何看待英伟达CUDA护城河在2026年下半年松动？"
+NVIDIA_B_SUMMARY = "市场讨论 NVIDIA CUDA 软件生态的护城河在2026年下半年是否松动。"
+NVIDIA_BOTH = (
+    "同一篇报道写到，英伟达推迟提交10-Q并承认内部控制存在重大缺陷，"
+    "同时也讨论CUDA护城河是否松动。"
+)
 
 MARKERS_A = ["谷歌", "P-256"]
 MARKERS_B = ["比特币", "43000"]
@@ -307,6 +317,101 @@ class JudgeWithModelTests(unittest.TestCase):
         self.assertEqual(judgment["evidence_quotes"], [])
         self.assertEqual(judgment["judge_path"], "fallback_no_model")
         self.assertNotIn("离线假设", judgment["rationale"])
+
+    def test_shared_nvidia_name_does_not_become_consistent(self):
+        markers_a = markers_for_title(NVIDIA_A, None, NVIDIA_A_SUMMARY)
+        markers_b = markers_for_title(NVIDIA_B, None, NVIDIA_B_SUMMARY)
+        docs = []
+        for index, host in enumerate(("a.example", "b.example", "c.example", "d.example")):
+            docs.append(
+                {
+                    "kind": "external",
+                    "host": host,
+                    "url": f"https://{host}/nv-{index}",
+                    "text": "英伟达（NVIDIA）今日股价波动，公司未披露其他具体事项。",
+                }
+            )
+        docs.append(
+            {
+                "kind": "external",
+                "host": "filing.example",
+                "url": "https://filing.example/10q",
+                "text": "英伟达推迟提交10-Q，称内部控制存在重大缺陷，股价下跌约8%。",
+            }
+        )
+        docs.append(
+            {
+                "kind": "external",
+                "host": "chips.example",
+                "url": "https://chips.example/cuda",
+                "text": "英伟达CUDA护城河是否松动，成为2026年下半年的讨论焦点。",
+            }
+        )
+        row = judge_with_model(
+            {"id_a": "nv-a", "id_b": "nv-b"},
+            {"title": NVIDIA_A, "summary": NVIDIA_A_SUMMARY},
+            {"title": NVIDIA_B, "summary": NVIDIA_B_SUMMARY},
+            docs,
+            markers_a=markers_a,
+            markers_b=markers_b,
+            client=None,
+        )
+        judgment = row["judgment"]
+        self.assertEqual(judgment["relation"], "none")
+        self.assertEqual(judgment["relation_label"], "无关联")
+        self.assertNotEqual(judgment["relation"], "same_underlying_event")
+        self.assertNotEqual(judgment["confidence"], "consistent")
+        self.assertNotEqual(judgment["confidence"], "corroborated")
+
+    def test_nvidia_source_that_discusses_both_topics_can_be_consistent(self):
+        markers_a = markers_for_title(NVIDIA_A, None, NVIDIA_A_SUMMARY)
+        markers_b = markers_for_title(NVIDIA_B, None, NVIDIA_B_SUMMARY)
+        docs = [
+            {
+                "kind": "external",
+                "host": "paper.example",
+                "url": "https://paper.example/both",
+                "text": NVIDIA_BOTH,
+            },
+            {
+                "kind": "external",
+                "host": "wire.example",
+                "url": "https://wire.example/both",
+                "text": "另一来源确认：英伟达内部控制存在重大缺陷并推迟10-Q，CUDA护城河松动也被写在同一篇里。",
+            },
+        ]
+        row = judge_with_model(
+            {"id_a": "nv-a", "id_b": "nv-b"},
+            {"title": NVIDIA_A, "summary": NVIDIA_A_SUMMARY},
+            {"title": NVIDIA_B, "summary": NVIDIA_B_SUMMARY},
+            docs,
+            markers_a=markers_a,
+            markers_b=markers_b,
+            client=None,
+        )
+        judgment = row["judgment"]
+        self.assertEqual(judgment["relation"], "same_underlying_event")
+        self.assertEqual(judgment["confidence"], "consistent")
+        self.assertNotEqual(judgment["confidence"], "corroborated")
+        self.assertTrue(judgment["evidence_quotes"])
+
+    def test_model_same_event_label_refused_when_only_company_overlaps(self):
+        markers_a = ["英伟达", "NVIDIA", "10-Q", "内部控制"]
+        markers_b = ["英伟达", "NVIDIA", "CUDA", "护城河"]
+        text = "英伟达（NVIDIA）今日股价波动，公司未披露其他具体事项。"
+        with self.assertRaises(JudgmentValidationError) as caught:
+            validate_judgment(
+                {
+                    "relation": "same_underlying_event",
+                    "confidence": "speculative",
+                    "rationale": "两边都提到英伟达，所以是同一事件。",
+                    "evidence_quotes": [text],
+                },
+                [{"kind": "external", "host": "a.example", "url": "https://a.example/1", "text": text}],
+                markers_a=markers_a,
+                markers_b=markers_b,
+            )
+        self.assertIn("同一底层事件", str(caught.exception))
 
     def test_non_json_model_output_is_rejected(self):
         prose = "我认为这两条是同一事件，已证实，不需要 JSON。"
