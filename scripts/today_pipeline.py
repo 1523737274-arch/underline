@@ -1,4 +1,9 @@
-"""Today-hot pipeline: pull (or fixture) → entities → candidates → judge → graph.
+"""Today-hot pipeline: pull (or fixture) → entities → candidates → search each side → judge → graph.
+
+Search queries are cleaned per title. The two sides are queried separately;
+a source has to mention both sides before it can support 多源一致 or 已证实.
+Judgment reads prompts/judge_prompt.txt when UNDERLINE_JUDGE_API_KEY is set,
+otherwise a deterministic fallback. Neither path invents corroborated.
 
 Writes ONLY under a today output directory and optional graph_data_today.js.
 NEVER overwrites contest snapshot / judgments / web/graph_data.js.
@@ -23,6 +28,19 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from snapshot_util import normalize_hot_items, question_id_from_url  # noqa: E402
 from extract_entities import extract_entities  # noqa: E402
 import cli_runner  # noqa: E402
+from search_query import (  # noqa: E402
+    classify_search_hits,
+    markers_for_title,
+    pool_side_hits,
+    queries_for_pair,
+)
+from model_judge import (  # noqa: E402
+    JudgmentValidationError,
+    client_from_env,
+    judge_with_model,
+    snapshot_documents,
+    validate_judgment,
+)
 
 BJ = timezone(timedelta(hours=8))
 
@@ -221,64 +239,36 @@ def generate_candidates(entities: dict, *, max_pairs: int = 8) -> dict:
     }
 
 
-def _quote(text: str, max_len: int = 160) -> str:
-    t = " ".join((text or "").split())
-    return t if len(t) <= max_len else t[: max_len - 1] + "…"
-
-
-def judge_offline(pairs: list[dict], by_id: dict[str, dict]) -> list[dict]:
-    results = []
-    for pair in pairs:
-        a = by_id.get(str(pair["id_a"]), {})
-        b = by_id.get(str(pair["id_b"]), {})
-        title_a = a.get("title") or pair.get("title_a") or ""
-        title_b = b.get("title") or pair.get("title_b") or ""
-        sum_a = a.get("summary") or ""
-        sum_b = b.get("summary") or ""
-        hyp = pair.get("relation_hypothesis") or "related_topic"
-        relation = "same_underlying_event" if hyp == "same_underlying_event" else "related_topic"
-        rationale = (
-            "离线假设（尚未外部取证）：仅依据实体/主题共现与条目标题摘要。"
-            "两侧热榜正文不算独立外部来源，故 confidence=speculative，不得标为 corroborated。"
-        )
-        evidence_quotes = [
-            _quote(title_a),
-            _quote(sum_a or title_a),
-            _quote(title_b),
-            _quote(sum_b or title_b),
-        ]
-        seen = set()
-        clean = []
-        for q in evidence_quotes:
-            if q and q not in seen:
-                seen.add(q)
-                clean.append(q)
-        results.append(
-            {
-                "id_a": str(pair["id_a"]),
-                "id_b": str(pair["id_b"]),
-                "title_a": title_a,
-                "title_b": title_b,
-                "url_a": a.get("url") or pair.get("url_a"),
-                "url_b": b.get("url") or pair.get("url_b"),
-                "is_golden_sample": bool(pair.get("is_golden_sample")),
-                "cross_domain": pair.get("cross_domain"),
-                "shared_entities": pair.get("shared_entities"),
-                "judgment": {
-                    "relation": relation,
-                    "confidence": "speculative",
-                    "rationale": rationale,
-                    "evidence_quotes": clean,
-                    "evidence_source": "snapshot_title_summary_only",
-                    "evidence_note": "来自条目标题/摘要，尚未外部取证；两侧热榜正文不算独立外部来源，故不得标为 corroborated。",
-                },
-            }
-        )
-    # Hard safety
-    for r in results:
-        if r["judgment"]["confidence"] == "corroborated":
-            raise RuntimeError("refusing to write fabricated corroborated judgment")
-    return results
+def pair_shell(pair: dict, by_id: dict[str, dict]) -> dict:
+    """Candidate row before search and judgment. No hard-coded confidence."""
+    a = by_id.get(str(pair.get("id_a")), {})
+    b = by_id.get(str(pair.get("id_b")), {})
+    title_a = a.get("title") or pair.get("title_a") or ""
+    title_b = b.get("title") or pair.get("title_b") or ""
+    summary_a = a.get("summary") or ""
+    summary_b = b.get("summary") or ""
+    entities_a = sorted(_ent_names(a))
+    entities_b = sorted(_ent_names(b))
+    return {
+        "id_a": str(pair.get("id_a")),
+        "id_b": str(pair.get("id_b")),
+        "title_a": title_a,
+        "title_b": title_b,
+        "summary_a": summary_a,
+        "summary_b": summary_b,
+        "url_a": a.get("url") or pair.get("url_a"),
+        "url_b": b.get("url") or pair.get("url_b"),
+        "is_golden_sample": bool(pair.get("is_golden_sample")),
+        "cross_domain": pair.get("cross_domain"),
+        "shared_entities": pair.get("shared_entities"),
+        "entities_a": entities_a,
+        "entities_b": entities_b,
+        "markers_a": markers_for_title(title_a, entities_a, summary_a),
+        "markers_b": markers_for_title(title_b, entities_b, summary_b),
+        "external_evidence": [],
+        "searches_used": [],
+        "queries": {},
+    }
 
 
 def _search_hits_text(payload: dict) -> list[tuple[str, str, str]]:
@@ -324,100 +314,97 @@ def maybe_enrich_with_search(
     enabled: bool,
     max_total_searches: int,
     receipt_dir: Path,
+    search_global: Any = None,
+    search_zhihu: Any = None,
 ) -> tuple[list[dict], dict]:
-    """Optional external search. Default off. Never auto-mark corroborated."""
+    """Search each side on its own, then keep sources that mention both.
+
+    Does not assign confidence. The judge reads `external_evidence` and applies
+    the dual-mention rule. Default off. Never calls the network when disabled.
+    """
     meta = {
         "enabled": enabled,
         "searches_used": 0,
         "cap": max_total_searches,
-        "note": "search disabled" if not enabled else "search enabled with cap",
+        "query_mode": "separate_sides",
+        "note": "search disabled" if not enabled else "search enabled with cap; one query per side",
     }
     if not enabled:
         return judgments, meta
 
+    global_search = search_global or cli_runner.search_global
+    zhihu_search = search_zhihu or cli_runner.search_zhihu
     receipt_dir.mkdir(parents=True, exist_ok=True)
     used = 0
     for idx, row in enumerate(judgments):
         if used >= max_total_searches:
-            meta["note"] = f"reached search cap {max_total_searches}; remaining pairs stay speculative"
+            meta["note"] = (
+                f"reached search cap {max_total_searches}; remaining pairs have no further search"
+            )
             break
         title_a = row.get("title_a") or ""
         title_b = row.get("title_b") or ""
-        # Build conservative queries from short titles
-        q_link = f"{title_a[:18]} {title_b[:18]}"
-        queries = [
-            ("global", q_link[:80]),
-            ("zhihu", q_link[:80]),
-        ]
-        collected: list[tuple[str, str, str, str]] = []  # source, title, url, snippet
-        searches_used = []
-        for kind, q in queries:
+        query_a, query_b = queries_for_pair(
+            title_a,
+            title_b,
+            row.get("entities_a") or [],
+            row.get("entities_b") or [],
+        )
+        plan: list[tuple[str, str, str]] = []
+        if query_a:
+            plan.append(("global", "a", query_a))
+            plan.append(("zhihu", "a", query_a))
+        if query_b:
+            plan.append(("global", "b", query_b))
+            plan.append(("zhihu", "b", query_b))
+        hits_a: list[dict] = []
+        hits_b: list[dict] = []
+        searches_used: list[str] = []
+        for kind, side, query in plan:
             if used >= max_total_searches:
                 break
             try:
                 if kind == "global":
-                    payload = cli_runner.search_global(q, count=5)
+                    payload = global_search(query, count=5)
                 else:
-                    payload = cli_runner.search_zhihu(q, count=5)
+                    payload = zhihu_search(query, count=5)
                 used += 1
-                searches_used.append(f"search {kind} --query {q!r}")
-                safe_name = f"pair{idx}_{kind}_{used}.json"
-                write_json(receipt_dir / safe_name, {"query": q, "kind": kind, "payload": payload})
-                for t, u, s in _search_hits_text(payload):
-                    collected.append((kind, t, u, s))
+                searches_used.append(f"search {kind} --query {query!r} --side {side}")
+                safe_name = f"pair{idx}_{side}_{kind}_{used}.json"
+                write_json(receipt_dir / safe_name, {"query": query, "kind": kind, "side": side, "payload": payload})
+                bucket = hits_a if side == "a" else hits_b
+                for title, url, snippet in _search_hits_text(payload):
+                    bucket.append(
+                        {
+                            "title": title,
+                            "url": url,
+                            "snippet": snippet,
+                            "source": kind,
+                            "query": query,
+                            "query_side": side,
+                        }
+                    )
             except cli_runner.CliError as exc:
-                # Fail soft per query; keep speculative
                 write_json(
-                    receipt_dir / f"pair{idx}_{kind}_error_{used}.json",
-                    {"query": q, "error": exc.as_dict()},
+                    receipt_dir / f"pair{idx}_{side}_{kind}_error_{used}.json",
+                    {"query": query, "side": side, "error": exc.as_dict()},
                 )
-                used += 1  # count attempted against cap to avoid tight loops
-                searches_used.append(f"search {kind} FAILED")
+                used += 1
+                searches_used.append(f"search {kind} side {side} FAILED")
 
-        # Upgrade policy: only consistent if ≥2 independent external hits that
-        # jointly mention distinctive tokens from BOTH sides. Never corroborated here.
-        tokens_a = set(re.findall(r"[\u4e00-\u9fa5]{2,8}|[A-Za-z][A-Za-z0-9\-]{2,}", title_a))
-        tokens_b = set(re.findall(r"[\u4e00-\u9fa5]{2,8}|[A-Za-z][A-Za-z0-9\-]{2,}", title_b))
-        stop = {"如何", "怎么", "怎样", "是否", "为什么", "什么", "还是", "一个"}
-        tokens_a -= stop
-        tokens_b -= stop
-
-        supporting = []
-        domains_seen = set()
-        for kind, t, u, s in collected:
-            text = f"{t} {s}"
-            hit_a = any(tok in text for tok in list(tokens_a)[:8])
-            hit_b = any(tok in text for tok in list(tokens_b)[:8])
-            if hit_a and hit_b:
-                host = re.sub(r"^https?://([^/]+).*$", r"\1", u) if u else kind
-                supporting.append((host, kind, t, u, s))
-                domains_seen.add(host or kind)
-
-        j = row["judgment"]
-        if len(domains_seen) >= 2 and len(supporting) >= 2:
-            j["confidence"] = "consistent"
-            j["evidence_source"] = "zhihu-cli search (capped); auto-consistent only"
-            j["evidence_note"] = (
-                "已用搜索补证：至少两个不同来源同时触及两侧要素，升为 consistent；"
-                "自动流程不会标 corroborated（需人工确认独立来源实质支撑同一判定）。"
-            )
-            j["rationale"] = (
-                "外部搜索后多源同时覆盖两侧标题要素，叙述方向一致，但仍不足以自动坐实同一底层事件，"
-                "故为 consistent 而非 corroborated。"
-            )
-            j["evidence_quotes"] = [
-                f"【{kind}/{host}】{t} | {u} | {_quote(s, 180)}"
-                for host, kind, t, u, s in supporting[:4]
-            ]
-        else:
-            j["evidence_note"] = (
-                "已尝试搜索补证，但未找到足够的独立外部互证；保持 speculative。"
-                if searches_used
-                else j.get("evidence_note")
-            )
+        pooled = pool_side_hits(hits_a, hits_b)
+        row["external_evidence"] = classify_search_hits(
+            pooled,
+            row.get("markers_a") or [],
+            row.get("markers_b") or [],
+        )
         row["searches_used"] = searches_used
+        row["queries"] = {"a": query_a, "b": query_b}
 
     meta["searches_used"] = used
+    meta["dual_mention_pairs"] = sum(
+        1 for row in judgments if any(hit.get("mentions_both") for hit in row.get("external_evidence") or [])
+    )
     return judgments, meta
 
 
@@ -449,13 +436,14 @@ def build_graph(entities: dict, judgments_payload: dict) -> dict:
         if not relation or relation == "none":
             continue
         conf = judgment.get("confidence") or "speculative"
-        if conf == "corroborated":
-            # Extra safety for automated path
+        if conf == "corroborated" and not judgment.get("validated"):
+            # Unvalidated 已证实 is still refused. A validated judgment already
+            # had to show same-source dual mention and no contrary evidence.
             conf = "consistent"
             judgment["confidence"] = conf
             judgment["evidence_note"] = (
                 (judgment.get("evidence_note") or "")
-                + "；自动管线拒绝输出 corroborated，已降为 consistent。"
+                + "；未经校验的 corroborated 已降为 consistent。"
             )
         edges.append(
             {
@@ -481,7 +469,7 @@ def build_graph(entities: dict, judgments_payload: dict) -> dict:
         "edges": edges,
         "ui_hints": {
             "fold_confidence": ["speculative"],
-            "evidence_label": "推测默认折叠；已作证需≥2独立外部来源（自动管线不会伪造）",
+            "evidence_label": "推测默认折叠；已证实须同一来源同时提到两侧且无相反证据",
         },
     }
 
@@ -503,6 +491,53 @@ def assert_safe_paths(out_dir: Path, today_js: Path | None) -> None:
         raise RuntimeError("refusing to use contest data/ as today out_dir")
 
 
+def _judge_rows(rows: list[dict], *, judge_client: Any) -> list[dict]:
+    judged = []
+    for row in rows:
+        item_a = {
+            "title": row.get("title_a") or "",
+            "summary": row.get("summary_a") or "",
+            "url": row.get("url_a") or "",
+        }
+        item_b = {
+            "title": row.get("title_b") or "",
+            "summary": row.get("summary_b") or "",
+            "url": row.get("url_b") or "",
+        }
+        judged_row = judge_with_model(
+            row,
+            item_a,
+            item_b,
+            row.get("external_evidence") or [],
+            markers_a=row.get("markers_a") or [],
+            markers_b=row.get("markers_b") or [],
+            client=judge_client,
+        )
+        judged_row["summary_a"] = row.get("summary_a") or ""
+        judged_row["summary_b"] = row.get("summary_b") or ""
+        judged_row["markers_a"] = row.get("markers_a") or []
+        judged_row["markers_b"] = row.get("markers_b") or []
+        judged_row["external_evidence"] = row.get("external_evidence") or []
+        judged_row["searches_used"] = row.get("searches_used") or []
+        judged_row["queries"] = row.get("queries") or {}
+        judgment = judged_row["judgment"]
+        if judgment.get("confidence") == "corroborated":
+            if not judgment.get("validated"):
+                raise RuntimeError("refusing unvalidated corroborated judgment")
+            docs = snapshot_documents(item_a, item_b) + list(judged_row["external_evidence"])
+            try:
+                validate_judgment(
+                    judgment,
+                    docs,
+                    markers_a=judged_row["markers_a"],
+                    markers_b=judged_row["markers_b"],
+                )
+            except JudgmentValidationError as exc:
+                raise RuntimeError(f"refusing corroborated judgment: {exc}") from exc
+        judged.append(judged_row)
+    return judged
+
+
 def run_pipeline(
     *,
     source: str,
@@ -513,6 +548,9 @@ def run_pipeline(
     max_pairs: int = 8,
     enable_search: bool = False,
     max_searches: int = 12,
+    judge_client: Any = None,
+    search_global: Any = None,
+    search_zhihu: Any = None,
 ) -> dict:
     assert_safe_paths(out_dir, today_js)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -562,41 +600,52 @@ def run_pipeline(
     write_json(out_dir / "candidates.json", candidates)
 
     by_id = {str(it["id"]): it for it in entities.get("items") or []}
-    judged = judge_offline(candidates.get("pairs") or [], by_id)
+    rows = [pair_shell(pair, by_id) for pair in (candidates.get("pairs") or [])]
 
     receipt_dir = out_dir / "search_receipts"
-    judged, search_meta = maybe_enrich_with_search(
-        judged,
+    rows, search_meta = maybe_enrich_with_search(
+        rows,
         enabled=enable_search and source == "live",
         max_total_searches=max_searches,
         receipt_dir=receipt_dir,
+        search_global=search_global,
+        search_zhihu=search_zhihu,
     )
-    # Fixture path never calls search even if flag set (hard rule for this session / honesty)
+    # Fixture path never calls search even if flag set.
     if enable_search and source == "fixture":
         search_meta = {
             "enabled": False,
             "searches_used": 0,
             "cap": max_searches,
+            "query_mode": "separate_sides",
             "note": "fixture mode refuses live search",
         }
 
-    for r in judged:
-        if r["judgment"].get("confidence") == "corroborated":
-            raise RuntimeError("refusing fabricated corroborated")
+    judged = _judge_rows(rows, judge_client=judge_client)
+    judge_paths: dict[str, int] = {}
+    for row in judged:
+        path = (row.get("judgment") or {}).get("judge_path") or "unknown"
+        judge_paths[path] = judge_paths.get(path, 0) + 1
 
     judgments_payload = {
         "generated_at": now_bj_iso(),
         "snapshot_at": entities.get("snapshot_at"),
         "method": (
-            "today_pipeline offline speculative"
-            + ("; capped search enrich" if search_meta.get("enabled") else "; no network search")
+            "today_pipeline separate-side search + "
+            + ("model judge" if judge_client is not None else "fallback judge (no model key)")
+            + ("; capped separate-side search" if search_meta.get("enabled") else "; no network search")
         ),
+        "prompt": "judge_prompt.txt",
         "pair_count": len(judged),
         "search_meta": search_meta,
+        "judge_paths": judge_paths,
         "notes": [
-            "corroborated 需要至少两个独立外部来源实质指向同一判定；热榜两条自身不算。",
-            "自动今日管线默认 speculative；仅在显式开启搜索且多源互证时升 consistent。",
-            "自动管线不会输出 corroborated。",
+            "判定只依据提供的证据文本；找不到支持时输出无关联（relation=none）。",
+            "evidence_quotes 必须是证据原文中的句子；非 JSON 模型输出会被拒绝。",
+            "已证实要求同一来源同时提到两侧，且至少两个独立来源；存在相反或反转证据时不得标为已证实。",
+            "多源一致的核心条件同样是有来源在同一文本中提到两侧。推测结果默认折叠。",
+            "未配置 UNDERLINE_JUDGE_API_KEY 时走确定性回退，不调用模型。",
+            "搜索默认关闭；开启时两侧分开检索，不用截断标题拼接成一条查询。",
         ],
         "judgments": judged,
     }
@@ -620,6 +669,7 @@ def run_pipeline(
         "out_dir": str(out_dir),
         "today_js": str(today_js) if today_js else None,
         "search_meta": search_meta,
+        "judge_paths": judge_paths,
         "pull_meta": pull_meta,
     }
     write_json(out_dir / "run_meta.json", meta)
@@ -661,6 +711,7 @@ def main() -> None:
         max_pairs=args.max_pairs,
         enable_search=args.enable_search,
         max_searches=args.max_searches,
+        judge_client=client_from_env(),
     )
     meta = result["meta"]
     print(
